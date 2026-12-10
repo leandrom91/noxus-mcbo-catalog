@@ -13,7 +13,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: ["featured"],
     featured: true,
     featuredOrder: 1,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-01.jpg"],
     variants: [
       {
         id: "v-01-v001",
@@ -35,7 +35,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 2,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-02.jpg"],
     variants: [
       {
         id: "v-02-v002",
@@ -57,7 +57,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 3,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-03.jpg"],
     variants: [
       {
         id: "v-03-v003",
@@ -79,7 +79,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 4,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-04.jpg"],
     variants: [
       {
         id: "v-04-v004",
@@ -101,7 +101,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 5,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-05.jpg"],
     variants: [
       {
         id: "v-05-v005",
@@ -123,7 +123,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 6,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-06.jpg"],
     variants: [
       {
         id: "v-06-v006",
@@ -145,7 +145,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 7,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-07.jpg"],
     variants: [
       {
         id: "v-07-v007",
@@ -167,7 +167,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 8,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-08.jpg"],
     variants: [
       {
         id: "v-08-v008",
@@ -189,7 +189,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 9,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-09.jpg"],
     variants: [
       {
         id: "v-09-v009",
@@ -233,7 +233,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 11,
-    images: ["/images/products/category-dresses.svg"],
+    images: ["/images/products/prod-11.jpg"],
     variants: [
       {
         id: "v-11-v011",
@@ -255,7 +255,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: ["featured"],
     featured: true,
     featuredOrder: 12,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-12.jpg"],
     variants: [
       {
         id: "v-12-f001",
@@ -277,7 +277,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 13,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-13.jpg"],
     variants: [
       {
         id: "v-13-f002",
@@ -299,7 +299,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 14,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-14.jpg"],
     variants: [
       {
         id: "v-14-f003",
@@ -321,7 +321,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 15,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-15.jpg"],
     variants: [
       {
         id: "v-15-f004",
@@ -343,7 +343,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 16,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-16.jpg"],
     variants: [
       {
         id: "v-16-f005",
@@ -365,7 +365,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 17,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-17.jpg"],
     variants: [
       {
         id: "v-17-f006",
@@ -387,7 +387,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 18,
-    images: ["/images/products/category-skirts.svg"],
+    images: ["/images/products/prod-18.jpg"],
     variants: [
       {
         id: "v-18-f007",
@@ -431,7 +431,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 20,
-    images: ["/images/products/category-corsets.svg"],
+    images: ["/images/products/prod-20.jpg", "/images/products/prod-20-2.jpg"],
     variants: [
       {
         id: "v-20-c002",
@@ -453,7 +453,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 21,
-    images: ["/images/products/category-corsets.svg"],
+    images: ["/images/products/prod-21.jpg"],
     variants: [
       {
         id: "v-21-c003",
@@ -475,7 +475,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 22,
-    images: ["/images/products/category-corsets.svg"],
+    images: ["/images/products/prod-22.jpg"],
     variants: [
       {
         id: "v-22-c004",
@@ -497,7 +497,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 23,
-    images: ["/images/products/category-corsets.svg"],
+    images: ["/images/products/prod-23.jpg"],
     variants: [
       {
         id: "v-23-c005",
@@ -519,7 +519,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 24,
-    images: ["/images/products/category-corsets.svg"],
+    images: ["/images/products/prod-24.jpg"],
     variants: [
       {
         id: "v-24-c006",
@@ -541,7 +541,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: ["featured"],
     featured: true,
     featuredOrder: 25,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-25.jpg"],
     variants: [
       {
         id: "v-25-b001",
@@ -585,7 +585,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 27,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-27.jpg"],
     variants: [
       {
         id: "v-27-b003",
@@ -607,7 +607,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 28,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-28.jpg"],
     variants: [
       {
         id: "v-28-b004",
@@ -629,7 +629,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 29,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-29.jpg"],
     variants: [
       {
         id: "v-29-b005",
@@ -651,7 +651,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 30,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-30.jpg"],
     variants: [
       {
         id: "v-30-b006",
@@ -673,7 +673,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 31,
-    images: ["/images/products/category-tops.svg"],
+    images: ["/images/products/prod-31.jpg"],
     variants: [
       {
         id: "v-31-b007",
@@ -695,7 +695,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: ["featured"],
     featured: true,
     featuredOrder: 32,
-    images: ["/images/products/category-pants.svg"],
+    images: ["/images/products/prod-32.jpg"],
     variants: [
       {
         id: "v-32-p001",
@@ -717,7 +717,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 33,
-    images: ["/images/products/category-pants.svg"],
+    images: ["/images/products/prod-33.jpg"],
     variants: [
       {
         id: "v-33-p002",
@@ -739,7 +739,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 34,
-    images: ["/images/products/category-pants.svg"],
+    images: ["/images/products/prod-34.jpg"],
     variants: [
       {
         id: "v-34-p003",
@@ -761,7 +761,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 35,
-    images: ["/images/products/category-pants.svg"],
+    images: ["/images/products/prod-35.jpg"],
     variants: [
       {
         id: "v-35-p004",
@@ -827,7 +827,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 38,
-    images: ["/images/products/category-belts.svg"],
+    images: ["/images/products/prod-38.jpg"],
     variants: [
       {
         id: "v-38-j002",
@@ -849,7 +849,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 39,
-    images: ["/images/products/category-belts.svg"],
+    images: ["/images/products/prod-39.jpg"],
     variants: [
       {
         id: "v-39-j003",
@@ -871,7 +871,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 40,
-    images: ["/images/products/category-belts.svg"],
+    images: ["/images/products/prod-40.jpg"],
     variants: [
       {
         id: "v-40-j004",
@@ -915,7 +915,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: ["featured"],
     featured: true,
     featuredOrder: 42,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-42.jpg"],
     variants: [
       {
         id: "v-42-m001",
@@ -937,7 +937,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 43,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-43.jpg"],
     variants: [
       {
         id: "v-43-m002",
@@ -981,7 +981,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 45,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-45.jpg"],
     variants: [
       {
         id: "v-45-m004",
@@ -1003,7 +1003,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 46,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-46.jpg"],
     variants: [
       {
         id: "v-46-m005",
@@ -1025,7 +1025,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 47,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-47.jpg"],
     variants: [
       {
         id: "v-47-m006",
@@ -1047,7 +1047,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 48,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-48.jpg"],
     variants: [
       {
         id: "v-48-m007",
@@ -1069,7 +1069,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 49,
-    images: ["/images/products/category-hosiery.svg"],
+    images: ["/images/products/prod-49.jpg"],
     variants: [
       {
         id: "v-49-m008",
@@ -1113,7 +1113,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 51,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-51.jpg"],
     variants: [
       {
         id: "v-51-a002",
@@ -1157,7 +1157,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 53,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-53.jpg"],
     variants: [
       {
         id: "v-53-a004",
@@ -1179,7 +1179,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 54,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-54.jpg"],
     variants: [
       {
         id: "v-54-a005",
@@ -1223,7 +1223,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 56,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-56.jpg"],
     variants: [
       {
         id: "v-56-c007",
@@ -1245,7 +1245,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 57,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-57.jpg"],
     variants: [
       {
         id: "v-57-c008",
@@ -1289,7 +1289,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 59,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-59.jpg"],
     variants: [
       {
         id: "v-59-c010",
@@ -1333,7 +1333,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 61,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-61.jpg"],
     variants: [
       {
         id: "v-61-c012",
@@ -1355,7 +1355,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 62,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-62.jpg"],
     variants: [
       {
         id: "v-62-c013",
@@ -1377,7 +1377,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 63,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-63.jpg"],
     variants: [
       {
         id: "v-63-c014",
@@ -1421,7 +1421,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 65,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-65.jpg"],
     variants: [
       {
         id: "v-65-c016",
@@ -1443,7 +1443,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 66,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-66.jpg"],
     variants: [
       {
         id: "v-66-c017",
@@ -1465,7 +1465,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 67,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-67.jpg"],
     variants: [
       {
         id: "v-67-c018",
@@ -1487,7 +1487,7 @@ const RAW_SEED_PRODUCTS: Product[] = [
     tags: [],
     featured: false,
     featuredOrder: 68,
-    images: ["/images/products/category-accessories.svg"],
+    images: ["/images/products/prod-68.jpg"],
     variants: [
       {
         id: "v-68-c019",
