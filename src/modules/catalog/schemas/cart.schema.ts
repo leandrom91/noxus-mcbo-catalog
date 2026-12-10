@@ -9,8 +9,11 @@ export const CartItemSchema = z.object({
   variantId: z.string().min(1),
   sku: z.string().min(1),
   size: z.string().min(1),
-  colorName: z.string().min(1),
-  colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  colorName: z.string().min(1).optional(),
+  colorHex: z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/)
+    .optional(),
   unitPriceCents: z.number().int().positive(),
   quantity: z.number().int().min(1).max(99),
   maxStock: z.number().int().min(1).max(999),

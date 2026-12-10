@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #fafafa;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1f1f3;
-  --text-primary: #0f0f12;
-  --text-secondary: #52525b;
-  --brand-primary: #111115;
-  --brand-accent: #c8a96a;
+  --bg-primary: #101010;
+  --bg-surface: #1b1b1b;
+  --bg-charcoal: #343434;
+  --bg-subtle: #242424;
+  --text-primary: #f2f2f2;
+  --text-secondary: #a8a8b0;
+  --brand-primary: #850f1c;
+  --brand-primary-hover: #a31323;
+  --brand-accent: #850f1c;
   --whatsapp-cta: #16a34a;
-  --border-subtle: #e4e4e7;
+  --border-subtle: #343434;
   --status-error: #dc2626;
 }
 
@@ -18,6 +20,7 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --color-bg-primary: var(--bg-primary);
   --color-bg-surface: var(--bg-surface);
+  --color-bg-charcoal: var(--bg-charcoal);
   --color-bg-subtle: var(--bg-subtle);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -29,6 +32,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 

@@ -61,12 +61,18 @@ export function VariantPurchaseBox({
   );
   const directWhatsappUrl = buildWhatsAppOrderUrl(directMessage);
 
+  const stockLabel = isSelectedOutOfStock
+    ? "Agotado"
+    : selectedVariant.stock === 1
+      ? "Última unidad disponible"
+      : `${selectedVariant.stock} disponibles`;
+
   return (
     <div className="space-y-4">
       <div>
         <div className="flex items-center justify-between text-xs">
           <span className="font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-            Variante (Talla / Color)
+            {product.variants.length > 1 ? "Seleccionar talla" : "Talla disponible"}
           </span>
           <span
             className={[
@@ -74,7 +80,7 @@ export function VariantPurchaseBox({
               isSelectedOutOfStock ? "text-[var(--status-error)]" : "text-[var(--text-secondary)]",
             ].join(" ")}
           >
-            {isSelectedOutOfStock ? "Agotado" : `${selectedVariant.stock} disponibles`}
+            {stockLabel}
           </span>
         </div>
 
@@ -82,6 +88,9 @@ export function VariantPurchaseBox({
           {product.variants.map((variant) => {
             const isSelected = variant.id === selectedVariant.id;
             const outOfStock = variant.stock <= 0;
+            const variantLabel = variant.colorName
+              ? `${variant.size} · ${variant.colorName}`
+              : `Talla ${variant.size}`;
 
             return (
               <button
@@ -93,22 +102,22 @@ export function VariantPurchaseBox({
                   "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2.5 text-left text-xs transition-all duration-200",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]",
                   isSelected
-                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)]",
+                    ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[#F2F2F2]"
+                    : "border-[var(--border-subtle)] bg-[#242424] text-[var(--text-primary)] hover:border-[var(--text-primary)]",
                   outOfStock && !isSelected ? "opacity-60" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
                 <span className="flex items-center gap-2 truncate">
-                  <span
-                    className="h-3 w-3 shrink-0 rounded-full border border-white/30 ring-1 ring-black/15"
-                    style={{ backgroundColor: variant.colorHex }}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate font-semibold">
-                    {variant.size} · {variant.colorName}
-                  </span>
+                  {variant.colorHex ? (
+                    <span
+                      className="h-3 w-3 shrink-0 rounded-full border border-white/30 ring-1 ring-black/15"
+                      style={{ backgroundColor: variant.colorHex }}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <span className="truncate font-semibold">{variantLabel}</span>
                 </span>
                 {outOfStock ? (
                   <span
@@ -159,7 +168,7 @@ export function VariantPurchaseBox({
           onClick={handleAddToCart}
         >
           <ShoppingBag className="h-4 w-4" />
-          {isSelectedOutOfStock ? "Variante agotada" : "Agregar al pedido"}
+          {isSelectedOutOfStock ? "Agotado" : "Agregar al pedido"}
         </Button>
       </div>
 
@@ -176,7 +185,7 @@ export function VariantPurchaseBox({
       ) : null}
 
       <p className="text-[11px] text-[var(--text-secondary)]">
-        SKU: <span className="font-mono">{selectedVariant.sku}</span>
+        Código: <span className="font-mono font-semibold">{selectedVariant.sku}</span>
       </p>
     </div>
   );

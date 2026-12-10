@@ -136,7 +136,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const current = readCartFromStorage();
     const existingIndex = current.items.findIndex((item) => item.variantId === variant.id);
-    const primaryImage = product.images[0] ?? "/images/products/boxy-core-tee.svg";
+    const primaryImage = product.images[0] ?? "/images/products/category-accessories.svg";
 
     if (existingIndex >= 0) {
       const updatedItems = current.items.map((item, idx) => {

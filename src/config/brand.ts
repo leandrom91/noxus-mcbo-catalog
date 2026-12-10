@@ -2,7 +2,7 @@ export interface OrderMessageLine {
   productName: string;
   sku: string;
   size: string;
-  colorName: string;
+  colorName?: string;
   quantity: number;
   unitPriceCents: number;
 }
@@ -32,7 +32,7 @@ function sanitizeHttpUrl(raw: string | undefined, fallback: string): string {
 export const BRAND_CONFIG = {
   name: "NOXUS",
   handle: "@noxus_mcbo",
-  tagline: "Curaduría urbana & streetwear esencial desde Maracaibo.",
+  tagline: "Moda alternativa, gótica y accesorios seleccionados en Maracaibo.",
   location: "Maracaibo, Venezuela",
   currency: "USD",
   currencySymbol: "$",
@@ -55,9 +55,10 @@ export function buildOrderMessage(items: readonly OrderMessageLine[], subtotalCe
   const header = `Hola ${BRAND_CONFIG.handle}, quiero consultar disponibilidad para el siguiente pedido:`;
   const lines = items.map((item, index) => {
     const lineTotal = formatPrice(item.unitPriceCents * item.quantity);
-    return `${index + 1}. ${item.productName} (${item.size} / ${item.colorName}) x${item.quantity} — ${lineTotal} [SKU: ${item.sku}]`;
+    const variantLabel = item.colorName ? `${item.size} / ${item.colorName}` : item.size;
+    return `${index + 1}. ${item.productName} (Talla: ${variantLabel}) x${item.quantity} — ${lineTotal} [Código: ${item.sku}]`;
   });
-  const footer = `Subtotal estimado: ${formatPrice(subtotalCents)} ${BRAND_CONFIG.currency}\n\nQuedo atento(a) para confirmar envío o entrega en Maracaibo.`;
+  const footer = `Subtotal estimado: ${formatPrice(subtotalCents)} ${BRAND_CONFIG.currency}\n\nQuedo atento(a) para confirmar entrega en Maracaibo o envío.`;
 
   return [header, "", ...lines, "", footer].join("\n");
 }
@@ -65,7 +66,7 @@ export function buildOrderMessage(items: readonly OrderMessageLine[], subtotalCe
 export function buildSingleProductInquiryMessage(
   productName: string,
   size: string,
-  colorName: string,
+  colorName: string | undefined,
   sku: string,
   quantity: number,
   unitPriceCents: number,

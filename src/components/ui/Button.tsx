@@ -12,11 +12,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[var(--brand-primary)] text-white hover:bg-[#222229] active:scale-[0.99] disabled:bg-zinc-300 disabled:text-zinc-500",
+    "bg-[var(--brand-primary)] text-[var(--text-primary)] hover:bg-[var(--brand-primary-hover)] active:scale-[0.99] disabled:bg-[#343434] disabled:text-zinc-500",
   secondary:
-    "bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:bg-[#e4e4e8] active:scale-[0.99] disabled:opacity-50",
+    "bg-[#343434] text-[var(--text-primary)] hover:bg-[#444444] active:scale-[0.99] disabled:opacity-50",
   outline:
-    "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--brand-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50",
+    "border border-[var(--border-subtle)] bg-transparent text-[var(--text-primary)] hover:border-[var(--text-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-50",
   ghost:
     "bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] disabled:opacity-50",
   whatsapp:

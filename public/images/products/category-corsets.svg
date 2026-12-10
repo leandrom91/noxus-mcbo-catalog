@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#181818"/>
+  <rect x="44" y="44" width="712" height="912" rx="20" fill="#101010" stroke="#343434" stroke-width="2"/>
+  <text x="84" y="102" fill="#A8A8B0" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
+  <text x="716" y="102" text-anchor="end" fill="#850F1C" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="3">CORSETS</text>
+  <path d="M285 290 C325 320 375 320 400 295 C425 320 475 320 515 290 L485 520 L510 665 L400 710 L290 665 L315 520 Z" fill="#26262A" stroke="#45454B" stroke-width="2"/>
+  <line x1="355" y1="315" x2="345" y2="680" stroke="#52525B" stroke-width="2"/>
+  <line x1="400" y1="305" x2="400" y2="700" stroke="#850F1C" stroke-width="3" stroke-dasharray="6 6"/>
+  <line x1="445" y1="315" x2="455" y2="680" stroke="#52525B" stroke-width="2"/>
+  <text x="400" y="885" text-anchor="middle" fill="#F2F2F2" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="4">CORSET</text>
+  <text x="400" y="914" text-anchor="middle" fill="#A8A8B0" font-family="system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="2">IMAGEN REFERENCIAL</text>
+</svg>

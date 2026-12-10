@@ -15,7 +15,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-5 text-sm font-medium text-white transition-colors hover:bg-[#222229]"
+        className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-5 text-sm font-medium text-[#F2F2F2] transition-colors hover:bg-[var(--brand-primary-hover)]"
       >
         <ArrowLeft className="h-4 w-4" />
         Volver al catálogo

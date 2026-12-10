@@ -9,9 +9,9 @@ export interface BadgeProps {
 }
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
-  neutral: "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-subtle)]",
-  accent: "bg-[var(--brand-accent)]/15 text-[#8A6D33] border border-[var(--brand-accent)]/40",
-  dark: "bg-[var(--brand-primary)] text-white",
+  neutral: "bg-[#343434] text-[var(--text-primary)] border border-[#454545]",
+  accent: "bg-[var(--brand-accent)] text-[#F2F2F2]",
+  dark: "bg-[#101010]/90 text-[#F2F2F2] border border-[#343434]",
   error: "bg-[var(--status-error)] text-white",
 };
 

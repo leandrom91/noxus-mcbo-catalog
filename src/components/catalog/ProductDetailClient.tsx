@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Layers, Ruler } from "lucide-react";
+import { ArrowLeft, Layers, Ruler, Tag } from "lucide-react";
 import { BRAND_CONFIG, formatPrice } from "@/config/brand";
 import type { Product } from "@/modules/catalog/domain/types";
 import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
@@ -16,7 +16,9 @@ export interface ProductDetailClientProps {
 
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const inStock = isProductInStock(product);
-  const primaryImage = product.images[0] ?? "/images/products/boxy-core-tee.svg";
+  const totalStock = product.variants.reduce((sum, variant) => sum + variant.stock, 0);
+  const primaryImage = product.images[0] ?? "/images/products/category-accessories.svg";
+  const primaryVariant = product.variants[0];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -49,6 +51,8 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             <Badge variant="neutral">{CATEGORY_LABELS[product.category]}</Badge>
             {!inStock ? (
               <Badge variant="error">Agotado</Badge>
+            ) : totalStock === 1 ? (
+              <Badge variant="accent">Pieza única</Badge>
             ) : (
               product.tags.map((tag) => (
                 <Badge key={tag} variant={tag === "featured" ? "accent" : "dark"}>
@@ -82,27 +86,42 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="flex items-start gap-2.5">
-              <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+              <Tag className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
               <div>
                 <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                  Material
+                  Categoría
                 </dt>
                 <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
-                  {product.material}
+                  {CATEGORY_LABELS[product.category]}
                 </dd>
               </div>
             </div>
-            <div className="flex items-start gap-2.5">
-              <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
-              <div>
-                <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
-                  Fit / Corte
-                </dt>
-                <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
-                  {product.fit}
-                </dd>
+
+            {product.material ? (
+              <div className="flex items-start gap-2.5">
+                <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+                <div>
+                  <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                    Material
+                  </dt>
+                  <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                    {product.material}
+                  </dd>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="flex items-start gap-2.5">
+                <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+                <div>
+                  <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                    {product.fit ? "Fit / Corte" : "Talla"}
+                  </dt>
+                  <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                    {product.fit ?? primaryVariant?.size ?? "Unitalla"}
+                  </dd>
+                </div>
+              </div>
+            )}
           </dl>
 
           <div className="mt-6">

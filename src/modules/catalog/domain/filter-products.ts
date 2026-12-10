@@ -8,20 +8,29 @@ export function filterAndSortProducts(
   const normalizedSearch = filters.search?.toLowerCase().trim() ?? "";
   const category = filters.category;
   const sort = filters.sort ?? "featured";
+  const inStockOnly = filters.inStockOnly ?? false;
 
   const filtered = products.filter((product) => {
+    if (inStockOnly && !product.variants.some((variant) => variant.stock > 0)) {
+      return false;
+    }
+
     if (category && category !== "all" && product.category !== category) {
       return false;
     }
 
     if (normalizedSearch.length > 0) {
+      const skus = product.variants.map((variant) => variant.sku).join(" ");
+      const sizes = product.variants.map((variant) => variant.size).join(" ");
       const haystack = [
         product.name,
         product.shortDescription,
         product.description,
         product.category,
         CATEGORY_LABELS[product.category],
-        product.material,
+        product.material ?? "",
+        skus,
+        sizes,
       ]
         .join(" ")
         .toLowerCase();

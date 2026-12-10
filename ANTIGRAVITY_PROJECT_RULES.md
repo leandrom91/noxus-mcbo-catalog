@@ -45,20 +45,21 @@ Usa estas reglas como estándar obligatorio del repositorio:
 
 Dado que el catálogo nace vinculado a una marca de Instagram (`@noxus_mcbo`) con estética moderna, urbana/editorial y enfocada en producto visual, definimos una paleta de alto contraste, limpia y adaptable (con tokens listos para ajustar en un solo lugar si luego cambian los tonos exactos del logo).
 
-### 3.1 Paleta de Colores (Tokens CSS / Tailwind)
-* **Filosofía:** Fondo neutro limpio para que las fotografías de los productos sean las protagonistas, combinado con acentos oscuros sofisticados y un color de acción de alto contraste.
+### 3.1 Paleta de Colores Oficial (Tokens CSS / Tailwind — Proporción 60/25/10/5)
+* **Filosofía:** Identidad oscura gótica/editorial (`60% #101010 Negro · 25% #343434 Gris carbón · 10% #F2F2F2 Blanco · 5% #850F1C Rojo sangre`) alineada al logotipo oficial `public/images/brand/noxus-logo.png`.
 
 | Token | Rol | Valor HEX | Uso principal |
 | :--- | :--- | :--- | :--- |
-| `--bg-primary` | Fondo principal | `#FAFAFA` | Fondo general de la tienda (modo claro limpio) |
-| `--bg-surface` | Superficies / Tarjetas | `#FFFFFF` | Cards de producto, modales, drawer de carrito |
-| `--bg-subtle` | Fondo secundario | `#F1F1F3` | Inputs de búsqueda, badges neutros, contenedores |
-| `--text-primary` | Texto principal | `#0F0F12` | Títulos, nombres de producto, precios |
-| `--text-secondary` | Texto secundario | `#52525B` | Descripciones, categorías, metadatos |
-| `--brand-primary` | Color de marca / CTA | `#111115` | Botones principales ("Agregar", "Consultar pedido") |
-| `--brand-accent` | Acento destacado | `#C8A96A` | Etiquetas "Destacado" / "Nuevo", detalles premium |
+| `--bg-primary` | Fondo principal (60%) | `#101010` | Fondo general de la tienda (Negro) |
+| `--bg-surface` | Superficies / Tarjetas | `#1B1B1B` | Cards de producto, modales, drawer de carrito |
+| `--bg-charcoal` | Secciones / Chips (25%) | `#343434` | Tarjetas secundarias, bordes, pills y divisores |
+| `--bg-subtle` | Fondo de inputs | `#242424` | Inputs de búsqueda y contenedores internos |
+| `--text-primary` | Texto principal (10%) | `#F2F2F2` | Títulos, nombres de producto, precios (Blanco) |
+| `--text-secondary` | Texto secundario | `#A8A8B0` | Descripciones, categorías, metadatos |
+| `--brand-primary` | Color de marca / CTA (5%) | `#850F1C` | Botones principales y acentos (Rojo sangre) |
+| `--brand-accent` | Acento destacado | `#850F1C` | Etiquetas "Pieza única" / "Destacado" |
 | `--whatsapp-cta` | Acción de cierre | `#16A34A` | Botón de envío directo de pedido a WhatsApp |
-| `--border-subtle` | Bordes y divisores | `#E4E4E7` | Contornos de tarjetas, separadores |
+| `--border-subtle` | Bordes y divisores | `#343434` | Contornos de tarjetas, separadores |
 | `--status-error` | Error / Agotado | `#DC2626` | Estados "Agotado" o validaciones fallidas |
 
 ### 3.2 Tipografía y Jerarquía Visual
@@ -76,6 +77,12 @@ Dado que el catálogo nace vinculado a una marca de Instagram (`@noxus_mcbo`) co
   * Grilla de **2 columnas en móvil** (`grid-cols-2 gap-3`) y **3 a 4 columnas en escritorio** (`md:grid-cols-3 lg:grid-cols-4 gap-6`).
   * Botón flotante o barra inferior accesible para abrir el resumen de selección/carrito con 1 toque.
 * **Micro-interacciones:** Transiciones suaves (`transition-all duration-200`), estados `:hover` y `:focus-visible` accesibles, y *skeletons* de carga.
+
+### 3.4 Reglas de UI/UX Minimalista y Concisa (Rol Permanente)
+1. **Identidad oscura de alto contraste:** Paleta oficial `60% #101010 / 25% #343434 / 10% #F2F2F2 / 5% #850F1C` con el logotipo oficial (`public/images/brand/noxus-logo.png`) y cero ruido visual.
+2. **Product-First Above the Fold:** Sin *hero banners* gigantes ni texto de relleno; en móvil el usuario debe ver búsqueda, filtros y la primera fila de productos de inmediato.
+3. **Tarjetas ultra limpias:** Fotografía `aspect-[4/5]`, máximo 2 líneas para el nombre, talla + código (`SKU`), precio tabular en USD y acción rápida de 1 toque.
+4. **Visibilidad real de inventario:** Señalar piezas únicas (`stock === 1`) y agotadas (`stock === 0`) con claridad, ofreciendo filtro rápido *"Solo disponibles"*.
 
 ---
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#181818"/>
+  <rect x="44" y="44" width="712" height="912" rx="20" fill="#101010" stroke="#343434" stroke-width="2"/>
+  <text x="84" y="102" fill="#A8A8B0" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
+  <text x="716" y="102" text-anchor="end" fill="#850F1C" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="3">ACCESSORIES</text>
+  <circle cx="400" cy="485" r="145" stroke="#343434" stroke-width="18"/>
+  <circle cx="400" cy="485" r="95" stroke="#850F1C" stroke-width="4" stroke-dasharray="10 8"/>
+  <path d="M400 325 L425 365 L400 405 L375 365 Z" fill="#F2F2F2"/>
+  <text x="400" y="885" text-anchor="middle" fill="#F2F2F2" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="4">ACCESORIOS</text>
+  <text x="400" y="914" text-anchor="middle" fill="#A8A8B0" font-family="system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="2">IMAGEN REFERENCIAL</text>
+</svg>

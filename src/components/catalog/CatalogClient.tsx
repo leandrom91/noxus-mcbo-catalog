@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { PackageSearch } from "lucide-react";
 import { filterAndSortProducts } from "@/modules/catalog/domain/filter-products";
+import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
 import type { Category, Product, SortOption } from "@/modules/catalog/domain/types";
 import { Button } from "@/components/ui/Button";
 import { FilterBar, type CategoryFilterValue } from "./FilterBar";
@@ -18,7 +19,33 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilterValue>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+
+  const categoryCounts = useMemo(() => {
+    const base = inStockOnly
+      ? initialProducts.filter((product) => isProductInStock(product))
+      : initialProducts;
+
+    const counts: Record<CategoryFilterValue, number> = {
+      all: base.length,
+      dresses: 0,
+      skirts: 0,
+      corsets: 0,
+      tops: 0,
+      pants: 0,
+      bodysuits: 0,
+      belts: 0,
+      hosiery: 0,
+      accessories: 0,
+    };
+
+    for (const product of base) {
+      counts[product.category] += 1;
+    }
+
+    return counts;
+  }, [initialProducts, inStockOnly]);
 
   const filteredProducts = useMemo(
     () =>
@@ -26,26 +53,31 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
         category: selectedCategory,
         search: searchQuery,
         sort: sortBy,
+        inStockOnly,
       }),
-    [initialProducts, selectedCategory, searchQuery, sortBy],
+    [initialProducts, selectedCategory, searchQuery, sortBy, inStockOnly],
   );
 
   const handleResetFilters = () => {
     setSelectedCategory("all");
     setSearchQuery("");
     setSortBy("featured");
+    setInStockOnly(false);
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <FilterBar
         categories={categories}
+        categoryCounts={categoryCounts}
         selectedCategory={selectedCategory}
         onCategoryChange={setSelectedCategory}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         sortBy={sortBy}
         onSortChange={setSortBy}
+        inStockOnly={inStockOnly}
+        onInStockOnlyChange={setInStockOnly}
         resultCount={filteredProducts.length}
       />
 
@@ -56,14 +88,14 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
             No encontramos piezas con ese criterio
           </h3>
           <p className="mt-1 max-w-sm text-sm text-[var(--text-secondary)]">
-            Prueba limpiando la búsqueda o seleccionando otra categoría del catálogo.
+            Prueba limpiando la búsqueda o desactivando el filtro de disponibilidad.
           </p>
           <Button variant="primary" size="sm" className="mt-5" onClick={handleResetFilters}>
             Mostrar todo el catálogo
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}

@@ -37,7 +37,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
 
   if (!product) return null;
 
-  const primaryImage = product.images[0] ?? "/images/products/boxy-core-tee.svg";
+  const primaryImage = product.images[0] ?? "/images/products/category-accessories.svg";
 
   return (
     <div

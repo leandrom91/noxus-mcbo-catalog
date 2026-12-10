@@ -100,7 +100,7 @@ export function CartDrawer() {
                 href={BRAND_CONFIG.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:bg-[var(--bg-subtle)]"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-transparent px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 Ir a {BRAND_CONFIG.handle}
               </a>
@@ -165,13 +165,17 @@ export function CartDrawer() {
                         {item.productName}
                       </Link>
                       <div className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                        <span
-                          className="inline-block h-2.5 w-2.5 rounded-full border border-black/15"
-                          style={{ backgroundColor: item.colorHex }}
-                          aria-hidden="true"
-                        />
+                        {item.colorHex ? (
+                          <span
+                            className="inline-block h-2.5 w-2.5 rounded-full border border-white/25"
+                            style={{ backgroundColor: item.colorHex }}
+                            aria-hidden="true"
+                          />
+                        ) : null}
                         <span>
-                          {item.size} · {item.colorName}
+                          Talla {item.size}
+                          {item.colorName ? ` · ${item.colorName}` : ""} ·{" "}
+                          <span className="font-mono text-[11px]">{item.sku}</span>
                         </span>
                       </div>
                     </div>

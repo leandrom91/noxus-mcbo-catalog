@@ -1,6 +1,16 @@
 import { z } from "zod";
 
-export const CategorySchema = z.enum(["tees", "hoodies", "pants", "accessories"]);
+export const CategorySchema = z.enum([
+  "dresses",
+  "skirts",
+  "corsets",
+  "tops",
+  "pants",
+  "bodysuits",
+  "belts",
+  "hosiery",
+  "accessories",
+]);
 
 export const ProductTagSchema = z.enum(["new", "featured"]);
 
@@ -17,8 +27,11 @@ export const ProductVariantSchema = z.object({
   id: z.string().min(1),
   sku: z.string().min(1),
   size: z.string().min(1),
-  colorName: z.string().min(1),
-  colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  colorName: z.string().min(1).optional(),
+  colorHex: z
+    .string()
+    .regex(/^#[0-9A-Fa-f]{6}$/)
+    .optional(),
   stock: z.number().int().min(0),
 });
 
@@ -26,8 +39,8 @@ export const ProductSchema = z.object({
   id: z.string().min(1),
   slug: ProductSlugSchema,
   name: z.string().min(2),
-  shortDescription: z.string().min(5),
-  description: z.string().min(10),
+  shortDescription: z.string().min(2),
+  description: z.string().min(2),
   priceCents: z.number().int().positive(),
   compareAtPriceCents: z.number().int().positive().optional(),
   category: CategorySchema,
@@ -35,8 +48,8 @@ export const ProductSchema = z.object({
   featured: z.boolean(),
   featuredOrder: z.number().int().min(1),
   images: z.array(z.string().min(1)).min(1),
-  material: z.string().min(2),
-  fit: z.string().min(2),
+  material: z.string().min(2).optional(),
+  fit: z.string().min(2).optional(),
   variants: z.array(ProductVariantSchema).min(1),
 });
 
@@ -44,6 +57,7 @@ export const CatalogFilterSchema = z.object({
   search: z.string().trim().max(100).optional(),
   category: z.union([CategorySchema, z.literal("all")]).optional(),
   sort: SortOptionSchema.optional(),
+  inStockOnly: z.boolean().optional(),
 });
 
 export type Category = z.infer<typeof CategorySchema>;
@@ -54,9 +68,14 @@ export type Product = z.infer<typeof ProductSchema>;
 export type CatalogFilter = z.infer<typeof CatalogFilterSchema>;
 
 export const CATEGORY_LABELS: Record<Category, string> = {
-  tees: "Franelas",
-  hoodies: "Hoodies",
+  dresses: "Vestidos",
+  skirts: "Faldas",
+  corsets: "Corset",
+  tops: "Blusas",
   pants: "Pantalones",
+  bodysuits: "Body",
+  belts: "Cinturones",
+  hosiery: "Medias",
   accessories: "Accesorios",
 };
 
