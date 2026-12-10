@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#ECECEF"/>
+  <rect x="40" y="40" width="720" height="920" rx="24" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="80" y="100" fill="#52525B" font-family="system-ui, sans-serif" font-size="20" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
+  <text x="720" y="100" text-anchor="end" fill="#C8A96A" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">06</text>
+  <path d="M315 245 C315 175 485 175 485 245 L555 275 L635 450 L570 495 L525 385 L525 755 L275 755 L275 385 L230 495 L165 450 L245 275 Z" fill="#6E6E77"/>
+  <line x1="400" y1="245" x2="400" y2="755" stroke="#C8A96A" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="392" y="340" width="16" height="24" rx="3" fill="#C8A96A"/>
+  <rect x="392" y="650" width="16" height="24" rx="3" fill="#C8A96A"/>
+  <text x="80" y="905" fill="#0F0F12" font-family="system-ui, sans-serif" font-size="22" font-weight="700">ZIP HOODIE STUDIO WASH</text>
+  <text x="720" y="905" text-anchor="end" fill="#52525B" font-family="system-ui, sans-serif" font-size="16" font-weight="500">DOBLE CIERRE YKK</text>
+</svg>

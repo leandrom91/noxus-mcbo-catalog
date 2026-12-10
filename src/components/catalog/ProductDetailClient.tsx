@@ -1,0 +1,115 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, Layers, Ruler } from "lucide-react";
+import { BRAND_CONFIG, formatPrice } from "@/config/brand";
+import type { Product } from "@/modules/catalog/domain/types";
+import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
+import { CATEGORY_LABELS, TAG_LABELS } from "@/modules/catalog/schemas/product.schema";
+import { Badge } from "@/components/ui/Badge";
+import { VariantPurchaseBox } from "./VariantPurchaseBox";
+
+export interface ProductDetailClientProps {
+  product: Product;
+}
+
+export function ProductDetailClient({ product }: ProductDetailClientProps) {
+  const inStock = isProductInStock(product);
+  const primaryImage = product.images[0] ?? "/images/products/boxy-core-tee.svg";
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <nav aria-label="Breadcrumb" className="mb-6">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Volver al catálogo
+        </Link>
+      </nav>
+
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-12">
+        <div className="md:col-span-6">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+            <Image
+              src={primaryImage}
+              alt={product.name}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-center md:col-span-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="neutral">{CATEGORY_LABELS[product.category]}</Badge>
+            {!inStock ? (
+              <Badge variant="error">Agotado</Badge>
+            ) : (
+              product.tags.map((tag) => (
+                <Badge key={tag} variant={tag === "featured" ? "accent" : "dark"}>
+                  {TAG_LABELS[tag]}
+                </Badge>
+              ))
+            )}
+          </div>
+
+          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            {product.name}
+          </h1>
+
+          <div className="mt-3 flex items-baseline gap-2.5">
+            <span className="font-display text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+              {formatPrice(product.priceCents)}
+            </span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
+              {BRAND_CONFIG.currency}
+            </span>
+            {product.compareAtPriceCents ? (
+              <span className="text-sm tabular-nums text-[var(--text-secondary)] line-through">
+                {formatPrice(product.compareAtPriceCents)}
+              </span>
+            ) : null}
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {product.description}
+          </p>
+
+          <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+            <div className="flex items-start gap-2.5">
+              <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+              <div>
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                  Material
+                </dt>
+                <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                  {product.material}
+                </dd>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Ruler className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-accent)]" />
+              <div>
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-secondary)]">
+                  Fit / Corte
+                </dt>
+                <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
+                  {product.fit}
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <div className="mt-6">
+            <VariantPurchaseBox product={product} showDirectWhatsapp />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

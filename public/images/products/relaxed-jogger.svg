@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F1F1F3"/>
+  <rect x="40" y="40" width="720" height="920" rx="24" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="80" y="100" fill="#52525B" font-family="system-ui, sans-serif" font-size="20" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
+  <text x="720" y="100" text-anchor="end" fill="#C8A96A" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">08</text>
+  <path d="M275 215 L525 215 L540 765 L435 765 L400 455 L365 765 L260 765 Z" fill="#18181D"/>
+  <rect x="275" y="215" width="250" height="40" fill="#27272E"/>
+  <path d="M386 250 L376 335 M414 250 L424 335" stroke="#FAFAFA" stroke-width="6" stroke-linecap="round"/>
+  <rect x="260" y="742" width="105" height="24" rx="4" fill="#27272E"/>
+  <rect x="435" y="742" width="105" height="24" rx="4" fill="#27272E"/>
+  <text x="80" y="905" fill="#0F0F12" font-family="system-ui, sans-serif" font-size="22" font-weight="700">JOGGER RELAXED TERRY</text>
+  <text x="720" y="905" text-anchor="end" fill="#52525B" font-family="system-ui, sans-serif" font-size="16" font-weight="500">FRENCH TERRY 340 GSM</text>
+</svg>

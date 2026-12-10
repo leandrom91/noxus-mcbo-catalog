@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F1F1F3"/>
+  <rect x="40" y="40" width="720" height="920" rx="24" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="2"/>
+  <text x="80" y="100" fill="#52525B" font-family="system-ui, sans-serif" font-size="20" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
+  <text x="720" y="100" text-anchor="end" fill="#C8A96A" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">03</text>
+  <path d="M275 215 L525 215 L560 770 L440 770 L400 450 L360 770 L240 770 Z" fill="#4A5240"/>
+  <rect x="275" y="215" width="250" height="36" fill="#3B4232"/>
+  <rect x="236" y="430" width="66" height="125" rx="6" fill="#3D4434" stroke="#606954" stroke-width="2"/>
+  <rect x="498" y="430" width="66" height="125" rx="6" fill="#3D4434" stroke="#606954" stroke-width="2"/>
+  <line x1="240" y1="460" x2="300" y2="460" stroke="#C8A96A" stroke-width="2"/>
+  <line x1="500" y1="460" x2="560" y2="460" stroke="#C8A96A" stroke-width="2"/>
+  <text x="80" y="905" fill="#0F0F12" font-family="system-ui, sans-serif" font-size="22" font-weight="700">CARGO UTILITARIO MCBO</text>
+  <text x="720" y="905" text-anchor="end" fill="#52525B" font-family="system-ui, sans-serif" font-size="16" font-weight="500">RIPSTOP 6 BOLSILLOS</text>
+</svg>

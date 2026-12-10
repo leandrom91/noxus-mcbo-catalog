@@ -26,6 +26,7 @@ Usa estas reglas como estándar obligatorio del repositorio:
 2. **Inversión de dependencias en datos:** La UI y los casos de uso consumen interfaces (`CatalogRepository`), nunca fuentes de datos acopladas. Cambiar de `MockCatalogRepository` a `PostgresCatalogRepository` debe requerir tocar solo el adaptador.
 3. **Tipado estricto:** Prohibido el uso de `any` implícito o explícito sin justificación documentada. `strict: true` obligatorio en `tsconfig.json`.
 4. **Componentes pequeños y reutilizables:** Separar componentes de presentación (`src/components/ui/`) de componentes de dominio (`src/components/catalog/`).
+5. **Convenciones en inglés / UI en español:** Toda convención técnica —nombres de archivos, carpetas, rutas (`/products/[slug]`), identificadores, tipos, valores de *enums* de dominio, comentarios en código/SQL/`.env`, commits y documentación (`README.md`)— debe escribirse en **inglés**. Únicamente los textos visibles de la interfaz renderizada al usuario final (y mensajes de pedido hacia WhatsApp/DM) se mantienen en **español**.
 
 ### 2.2 Seguridad y Calidad
 1. **Validación en fronteras:** Todo dato externo (parámetros de URL, formularios, estado hidratado desde `localStorage`, respuestas de API) debe validarse con esquemas **Zod**.
@@ -91,7 +92,7 @@ noxus-catalog/
 │   ├── app/
 │   │   ├── api/
 │   │   │   └── health/route.ts    # Healthcheck del servicio
-│   │   ├── productos/
+│   │   ├── products/
 │   │   │   └── [slug]/page.tsx    # Ficha individual del producto
 │   │   ├── globals.css            # Tokens de color y estilos base Tailwind
 │   │   ├── layout.tsx             # Header, fuentes, metadatos SEO y estado global
@@ -138,7 +139,7 @@ Especificaciones técnicas obligatorias:
 3. Funcionalidades del MVP (Mobile-First):
    - Header limpio con identidad de `@noxus_mcbo`, enlace directo a su Instagram y acceso al contador de selección/carrito.
    - Catálogo responsive (2 columnas en móvil, 3-4 en escritorio) con imágenes en proporción `aspect-[4/5]`, búsqueda instantánea por nombre/descripción, filtro por categoría y ordenamiento (destacados, menor precio, mayor precio).
-   - Ruta de detalle `/productos/[slug]` y vista rápida con selector de variante (talla/color) y cantidad.
+   - Ruta de detalle `/products/[slug]` y vista rápida con selector de variante (talla/color) y cantidad.
    - Carrito / Lista de Consulta persistido en `localStorage` (validado con Zod al leer para evitar corrupción de estado), cálculo exacto de subtotales y botón que genera un mensaje formateado y seguro (`encodeURIComponent`) para enviar el pedido por WhatsApp o copiarlo para Instagram DM.
    - Endpoint `/api/health` devolviendo estado y timestamp.
 
