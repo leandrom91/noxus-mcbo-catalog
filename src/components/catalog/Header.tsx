@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, ShoppingBag } from "lucide-react";
-import { BRAND_CONFIG } from "@/config/brand";
+import { BRAND_CONFIG, formatPrice } from "@/config/brand";
 import { useCart } from "./CartProvider";
 
 export function Header() {
-  const { totalItems, openDrawer } = useCart();
+  const { totalItems, subtotalCents, openDrawer } = useCart();
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#101010]/95 backdrop-blur-md">
@@ -47,14 +47,19 @@ export function Header() {
           <button
             type="button"
             onClick={openDrawer}
-            aria-label={`Abrir lista de pedido (${totalItems} artículos)`}
-            className="relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-3.5 text-xs font-semibold text-[#F2F2F2] transition-all duration-200 hover:bg-[var(--brand-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
+            aria-label={`Abrir lista de pedido (${totalItems} artículos, subtotal ${formatPrice(subtotalCents)})`}
+            className="relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-[var(--brand-primary)] px-3.5 text-xs font-semibold text-[#F2F2F2] transition-all duration-200 hover:bg-[var(--brand-primary-hover)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>Pedido</span>
             <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#F2F2F2] px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-[#101010]">
               {totalItems}
             </span>
+            {totalItems > 0 ? (
+              <span className="hidden border-l border-white/25 pl-2 font-bold tabular-nums sm:inline">
+                {formatPrice(subtotalCents)}
+              </span>
+            ) : null}
           </button>
         </div>
       </div>

@@ -56,6 +56,7 @@ export const ProductSchema = z.object({
 export const CatalogFilterSchema = z.object({
   search: z.string().trim().max(100).optional(),
   category: z.union([CategorySchema, z.literal("all")]).optional(),
+  categories: z.array(CategorySchema).optional(),
   sort: SortOptionSchema.optional(),
   inStockOnly: z.boolean().optional(),
 });

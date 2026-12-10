@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
-  <rect width="800" height="1000" fill="#181818"/>
-  <rect x="44" y="44" width="712" height="912" rx="20" fill="#101010" stroke="#343434" stroke-width="2"/>
+  <rect width="800" height="1000" fill="#2B2B2F"/>
+  <rect x="44" y="44" width="712" height="912" rx="20" fill="#1F1F22" stroke="#343434" stroke-width="2"/>
   <text x="84" y="102" fill="#A8A8B0" font-family="system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="4">NOXUS // MCBO</text>
   <text x="716" y="102" text-anchor="end" fill="#850F1C" font-family="system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="3">HOSIERY</text>
-  <path d="M310 250 L430 250 L430 570 L535 660 C555 678 545 725 510 725 L350 725 C325 725 310 705 310 675 Z" fill="#26262A" stroke="#45454B" stroke-width="2"/>
+  <path d="M310 250 L430 250 L430 570 L535 660 C555 678 545 725 510 725 L350 725 C325 725 310 705 310 675 Z" fill="#34343A" stroke="#45454B" stroke-width="2"/>
   <rect x="310" y="250" width="120" height="40" fill="#343434"/>
   <line x1="310" y1="305" x2="430" y2="305" stroke="#850F1C" stroke-width="4"/>
   <line x1="330" y1="360" x2="410" y2="440" stroke="#52525B" stroke-width="2"/>

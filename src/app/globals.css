@@ -2,16 +2,16 @@
 
 :root {
   --bg-primary: #101010;
-  --bg-surface: #1b1b1b;
+  --bg-surface: #242424;
   --bg-charcoal: #343434;
-  --bg-subtle: #242424;
+  --bg-subtle: #2d2d2d;
   --text-primary: #f2f2f2;
-  --text-secondary: #a8a8b0;
+  --text-secondary: #b3b3bc;
   --brand-primary: #850f1c;
   --brand-primary-hover: #a31323;
   --brand-accent: #850f1c;
   --whatsapp-cta: #16a34a;
-  --border-subtle: #343434;
+  --border-subtle: #3d3d3d;
   --status-error: #dc2626;
 }
 
@@ -46,4 +46,33 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

@@ -6,7 +6,7 @@ import { filterAndSortProducts } from "@/modules/catalog/domain/filter-products"
 import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
 import type { Category, Product, SortOption } from "@/modules/catalog/domain/types";
 import { Button } from "@/components/ui/Button";
-import { FilterBar, type CategoryFilterValue } from "./FilterBar";
+import { FilterBar, type CategoryCountKey } from "./FilterBar";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
 
@@ -16,7 +16,7 @@ export interface CatalogClientProps {
 }
 
 export function CatalogClient({ initialProducts, categories }: CatalogClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilterValue>("all");
+  const [selectedCategories, setSelectedCategories] = useState<Category[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [inStockOnly, setInStockOnly] = useState(false);
@@ -27,7 +27,7 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
       ? initialProducts.filter((product) => isProductInStock(product))
       : initialProducts;
 
-    const counts: Record<CategoryFilterValue, number> = {
+    const counts: Record<CategoryCountKey, number> = {
       all: base.length,
       dresses: 0,
       skirts: 0,
@@ -50,16 +50,26 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
   const filteredProducts = useMemo(
     () =>
       filterAndSortProducts(initialProducts, {
-        category: selectedCategory,
+        categories: selectedCategories,
         search: searchQuery,
         sort: sortBy,
         inStockOnly,
       }),
-    [initialProducts, selectedCategory, searchQuery, sortBy, inStockOnly],
+    [initialProducts, selectedCategories, searchQuery, sortBy, inStockOnly],
   );
 
+  const handleToggleCategory = (category: Category) => {
+    setSelectedCategories((prev) =>
+      prev.includes(category) ? prev.filter((item) => item !== category) : [...prev, category],
+    );
+  };
+
+  const handleSelectAllCategories = () => {
+    setSelectedCategories([]);
+  };
+
   const handleResetFilters = () => {
-    setSelectedCategory("all");
+    setSelectedCategories([]);
     setSearchQuery("");
     setSortBy("featured");
     setInStockOnly(false);
@@ -70,14 +80,16 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
       <FilterBar
         categories={categories}
         categoryCounts={categoryCounts}
-        selectedCategory={selectedCategory}
-        onCategoryChange={setSelectedCategory}
+        selectedCategories={selectedCategories}
+        onToggleCategory={handleToggleCategory}
+        onSelectAllCategories={handleSelectAllCategories}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         sortBy={sortBy}
         onSortChange={setSortBy}
         inStockOnly={inStockOnly}
         onInStockOnlyChange={setInStockOnly}
+        onResetFilters={handleResetFilters}
         resultCount={filteredProducts.length}
       />
 

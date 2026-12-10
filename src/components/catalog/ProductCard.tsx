@@ -1,8 +1,9 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, Plus } from "lucide-react";
+import { Check, Eye, Plus } from "lucide-react";
 import { formatPrice } from "@/config/brand";
 import type { Product } from "@/modules/catalog/domain/types";
 import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
@@ -16,16 +17,45 @@ export interface ProductCardProps {
 }
 
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
-  const { addItem } = useCart();
+  const { items, addItem } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
   const inStock = isProductInStock(product);
   const totalStock = product.variants.reduce((sum, variant) => sum + variant.stock, 0);
   const primaryImage = product.images[0] ?? "/images/products/category-accessories.svg";
   const primaryVariant = product.variants[0];
   const canQuickAdd = product.variants.length === 1 && inStock && primaryVariant !== undefined;
 
+  const cartQty = items
+    .filter((item) => item.productId === product.id)
+    .reduce((sum, item) => sum + item.quantity, 0);
+
+  const handleQuickAdd = () => {
+    if (!canQuickAdd) return;
+    addItem(product, primaryVariant, 1);
+    setJustAdded(true);
+
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setJustAdded(false);
+      timerRef.current = null;
+    }, 1200);
+  };
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:border-[#525252] hover:shadow-lg hover:shadow-black/40">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--bg-subtle)]">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--brand-primary)]/80 hover:shadow-xl hover:shadow-black/60">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--bg-charcoal)]">
         <Link
           href={`/products/${product.slug}`}
           className="block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--brand-primary)]"
@@ -36,8 +66,8 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className={[
-              "object-cover transition-transform duration-300 group-hover:scale-[1.03]",
-              !inStock ? "opacity-60 grayscale-[35%]" : "",
+              "object-cover transition-transform duration-300 group-hover:scale-[1.04]",
+              !inStock ? "opacity-55 grayscale-[35%]" : "",
             ]
               .filter(Boolean)
               .join(" ")}
@@ -50,13 +80,16 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           ) : totalStock === 1 ? (
             <Badge variant="accent">Pieza única</Badge>
           ) : null}
+          {cartQty > 0 ? (
+            <Badge variant="dark">En pedido ({cartQty})</Badge>
+          ) : null}
         </div>
 
         <button
           type="button"
           onClick={() => onQuickView(product)}
           aria-label={`Vista rápida de ${product.name}`}
-          className="absolute right-2.5 bottom-2.5 inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[#101010]/90 px-2.5 text-[11px] font-semibold text-[#F2F2F2] shadow-xs backdrop-blur-xs transition-all duration-200 hover:border-[var(--brand-primary)] hover:bg-[var(--brand-primary)] focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
+          className="absolute right-2.5 bottom-2.5 inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[#4A4A4A] bg-[#1b1b1b]/95 px-2.5 text-[11px] font-semibold text-[#F2F2F2] shadow-xs backdrop-blur-xs transition-all duration-200 hover:border-[var(--brand-primary)] hover:bg-[var(--brand-primary)] focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]"
         >
           <Eye className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Ver</span>
@@ -76,7 +109,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
 
           <Link
             href={`/products/${product.slug}`}
-            className="mt-1 line-clamp-2 font-display text-[0.9rem] leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--text-secondary)] sm:text-[0.95rem]"
+            className="mt-1 line-clamp-2 font-display text-[0.9rem] leading-snug font-semibold text-[var(--text-primary)] transition-colors hover:text-white sm:text-[0.95rem]"
           >
             {product.name}
           </Link>
@@ -97,11 +130,16 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           {canQuickAdd ? (
             <button
               type="button"
-              onClick={() => addItem(product, primaryVariant, 1)}
+              onClick={handleQuickAdd}
               aria-label={`Agregar ${product.name} al pedido`}
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[var(--brand-primary)] text-[#F2F2F2] transition-all duration-200 hover:bg-[var(--brand-primary-hover)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
+              className={[
+                "inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#F2F2F2] transition-all duration-200 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]",
+                justAdded
+                  ? "bg-[var(--whatsapp-cta)]"
+                  : "bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)]",
+              ].join(" ")}
             >
-              <Plus className="h-4 w-4" />
+              {justAdded ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             </button>
           ) : null}
         </div>

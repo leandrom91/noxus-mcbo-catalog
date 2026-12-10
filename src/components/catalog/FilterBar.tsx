@@ -1,23 +1,25 @@
 "use client";
 
-import { Check, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import type { Category, SortOption } from "@/modules/catalog/domain/types";
 import { CATEGORY_LABELS } from "@/modules/catalog/schemas/product.schema";
 import { Input } from "@/components/ui/Input";
 
-export type CategoryFilterValue = Category | "all";
+export type CategoryCountKey = Category | "all";
 
 export interface FilterBarProps {
   categories: readonly Category[];
-  categoryCounts: Record<CategoryFilterValue, number>;
-  selectedCategory: CategoryFilterValue;
-  onCategoryChange: (category: CategoryFilterValue) => void;
+  categoryCounts: Record<CategoryCountKey, number>;
+  selectedCategories: readonly Category[];
+  onToggleCategory: (category: Category) => void;
+  onSelectAllCategories: () => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
   sortBy: SortOption;
   onSortChange: (sort: SortOption) => void;
   inStockOnly: boolean;
   onInStockOnlyChange: (value: boolean) => void;
+  onResetFilters: () => void;
   resultCount: number;
 }
 
@@ -30,20 +32,27 @@ const SORT_LABELS: Record<SortOption, string> = {
 export function FilterBar({
   categories,
   categoryCounts,
-  selectedCategory,
-  onCategoryChange,
+  selectedCategories,
+  onToggleCategory,
+  onSelectAllCategories,
   searchQuery,
   onSearchChange,
   sortBy,
   onSortChange,
   inStockOnly,
   onInStockOnlyChange,
+  onResetFilters,
   resultCount,
 }: FilterBarProps) {
-  const allCategories: readonly CategoryFilterValue[] = ["all", ...categories];
+  const isAllSelected = selectedCategories.length === 0;
+  const hasActiveFilters =
+    selectedCategories.length > 0 || searchQuery.trim().length > 0 || inStockOnly;
 
   return (
-    <section aria-label="Filtros del catálogo" className="space-y-3">
+    <section
+      aria-label="Filtros del catálogo"
+      className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[#1f1f1f] p-3 sm:p-4"
+    >
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="w-full sm:max-w-sm">
           <Input
@@ -74,11 +83,11 @@ export function FilterBar({
             onClick={() => onInStockOnlyChange(!inStockOnly)}
             aria-pressed={inStockOnly}
             className={[
-              "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors",
+              "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-all duration-200",
               "focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)]",
               inStockOnly
                 ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-[#F2F2F2]"
-                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--text-primary)]",
+                : "border-[var(--border-subtle)] bg-[#343434] text-[var(--text-primary)] hover:border-[var(--text-primary)]",
             ].join(" ")}
           >
             {inStockOnly ? <Check className="h-3.5 w-3.5" /> : null}
@@ -94,7 +103,7 @@ export function FilterBar({
               value={sortBy}
               onChange={(event) => onSortChange(event.target.value as SortOption)}
               aria-label="Ordenar productos"
-              className="h-10 cursor-pointer appearance-none rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] pr-7 pl-8 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
+              className="h-10 cursor-pointer appearance-none rounded-lg border border-[var(--border-subtle)] bg-[#343434] pr-7 pl-8 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)] focus:border-[var(--brand-primary)] focus:outline-none"
             >
               {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                 <option key={option} value={option}>
@@ -104,6 +113,17 @@ export function FilterBar({
             </select>
           </label>
 
+          {hasActiveFilters ? (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-transparent px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Limpiar</span>
+            </button>
+          ) : null}
+
           <span className="text-xs font-medium tabular-nums text-[var(--text-secondary)]">
             {resultCount} {resultCount === 1 ? "pieza" : "piezas"}
           </span>
@@ -111,35 +131,57 @@ export function FilterBar({
       </div>
 
       <div
-        role="tablist"
-        aria-label="Categorías"
+        role="group"
+        aria-label="Categorías (selección múltiple)"
         className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {allCategories.map((category) => {
-          const active = selectedCategory === category;
-          const label = category === "all" ? "Todas" : CATEGORY_LABELS[category];
+        <button
+          type="button"
+          aria-pressed={isAllSelected}
+          onClick={onSelectAllCategories}
+          className={[
+            "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]",
+            isAllSelected
+              ? "bg-[var(--brand-primary)] text-[#F2F2F2] shadow-xs"
+              : "border border-[var(--border-subtle)] bg-[#343434] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]",
+          ].join(" ")}
+        >
+          <span>Todas</span>
+          <span
+            className={[
+              "text-[10px] tabular-nums",
+              isAllSelected ? "text-white/80" : "text-[var(--text-secondary)]/80",
+            ].join(" ")}
+          >
+            {categoryCounts.all}
+          </span>
+        </button>
+
+        {categories.map((category) => {
+          const active = selectedCategories.includes(category);
           const count = categoryCounts[category] ?? 0;
 
           return (
             <button
               key={category}
               type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onCategoryChange(category)}
+              aria-pressed={active}
+              onClick={() => onToggleCategory(category)}
               className={[
                 "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]",
                 active
                   ? "bg-[var(--brand-primary)] text-[#F2F2F2] shadow-xs"
-                  : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]",
+                  : "border border-[var(--border-subtle)] bg-[#343434] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]",
               ].join(" ")}
             >
-              <span>{label}</span>
+              {active ? <Check className="h-3 w-3" /> : null}
+              <span>{CATEGORY_LABELS[category]}</span>
               <span
                 className={[
                   "text-[10px] tabular-nums",
-                  active ? "text-zinc-300" : "text-[var(--text-secondary)]/70",
+                  active ? "text-white/80" : "text-[var(--text-secondary)]/80",
                 ].join(" ")}
               >
                 {count}

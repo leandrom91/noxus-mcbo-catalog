@@ -42,11 +42,11 @@ export function Drawer({ open, onClose, title, subtitle, children, footer }: Dra
       aria-label={title}
     >
       <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 animate-[fadeIn_180ms_ease-out] bg-black/55 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-[var(--bg-surface)] shadow-2xl">
+      <div className="relative z-10 flex h-full w-full max-w-md animate-[drawerIn_220ms_ease-out] flex-col bg-[var(--bg-surface)] shadow-2xl">
         <div className="flex items-start justify-between border-b border-[var(--border-subtle)] px-5 py-4">
           <div>
             <h2 className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]">

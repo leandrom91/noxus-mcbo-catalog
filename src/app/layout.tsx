@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { CartDrawer } from "@/components/catalog/CartDrawer";
 import { CartProvider } from "@/components/catalog/CartProvider";
+import { CartToast } from "@/components/catalog/CartToast";
 import { FloatingCartBar } from "@/components/catalog/FloatingCartBar";
 import { Header } from "@/components/catalog/Header";
 import "./globals.css";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </footer>
           <CartDrawer />
+          <CartToast />
           <FloatingCartBar />
         </CartProvider>
       </body>

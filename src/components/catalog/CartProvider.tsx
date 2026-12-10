@@ -4,7 +4,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type ReactNode,
@@ -14,6 +16,7 @@ import { CartStateSchema, type CartItem, type CartState } from "@/modules/catalo
 
 const STORAGE_KEY = "noxus_mcbo_cart_v1";
 const EMPTY_CART: CartState = { version: 1, items: [] };
+const TOAST_DURATION_MS = 3400;
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
@@ -109,11 +112,19 @@ function getServerSnapshot(): CartState {
   return EMPTY_CART;
 }
 
+export interface CartToastState {
+  id: number;
+  productName: string;
+  quantity: number;
+}
+
 export interface CartContextValue {
   items: readonly CartItem[];
   totalItems: number;
   subtotalCents: number;
   isDrawerOpen: boolean;
+  toast: CartToastState | null;
+  dismissToast: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
   addItem: (product: Product, variant: ProductVariant, quantity: number) => void;
@@ -127,8 +138,30 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const cartState = useSyncExternalStore(subscribe, readCartFromStorage, getServerSnapshot);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [toast, setToast] = useState<CartToastState | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
-  const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const dismissToast = useCallback(() => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+    setToast(null);
+  }, []);
+
+  const openDrawer = useCallback(() => {
+    dismissToast();
+    setIsDrawerOpen(true);
+  }, [dismissToast]);
+
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
   const addItem = useCallback((product: Product, variant: ProductVariant, quantity: number) => {
@@ -137,11 +170,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const current = readCartFromStorage();
     const existingIndex = current.items.findIndex((item) => item.variantId === variant.id);
     const primaryImage = product.images[0] ?? "/images/products/category-accessories.svg";
+    const safeQuantity = Math.min(variant.stock, Math.max(1, Math.floor(quantity)));
 
     if (existingIndex >= 0) {
       const updatedItems = current.items.map((item, idx) => {
         if (idx !== existingIndex) return item;
-        const clampedQuantity = Math.min(variant.stock, item.quantity + quantity);
+        const clampedQuantity = Math.min(variant.stock, item.quantity + safeQuantity);
         return {
           ...item,
           quantity: clampedQuantity,
@@ -151,7 +185,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       });
       writeCartToStorage({ version: 1, items: updatedItems });
     } else {
-      const clampedQuantity = Math.min(variant.stock, Math.max(1, Math.floor(quantity)));
       const newItem: CartItem = {
         productId: product.id,
         productSlug: product.slug,
@@ -163,13 +196,27 @@ export function CartProvider({ children }: { children: ReactNode }) {
         colorName: variant.colorName,
         colorHex: variant.colorHex,
         unitPriceCents: product.priceCents,
-        quantity: clampedQuantity,
+        quantity: safeQuantity,
         maxStock: variant.stock,
       };
       writeCartToStorage({ version: 1, items: [...current.items, newItem] });
     }
 
-    setIsDrawerOpen(true);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+
+    const nextId = Date.now();
+    setToast({
+      id: nextId,
+      productName: product.name,
+      quantity: safeQuantity,
+    });
+
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, TOAST_DURATION_MS);
   }, []);
 
   const updateQuantity = useCallback((variantId: string, quantity: number) => {
@@ -219,6 +266,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       totalItems,
       subtotalCents,
       isDrawerOpen,
+      toast,
+      dismissToast,
       openDrawer,
       closeDrawer,
       addItem,
@@ -231,6 +280,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       totalItems,
       subtotalCents,
       isDrawerOpen,
+      toast,
+      dismissToast,
       openDrawer,
       closeDrawer,
       addItem,

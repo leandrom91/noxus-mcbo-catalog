@@ -7,6 +7,7 @@ export function filterAndSortProducts(
 ): Product[] {
   const normalizedSearch = filters.search?.toLowerCase().trim() ?? "";
   const category = filters.category;
+  const categories = filters.categories;
   const sort = filters.sort ?? "featured";
   const inStockOnly = filters.inStockOnly ?? false;
 
@@ -15,7 +16,11 @@ export function filterAndSortProducts(
       return false;
     }
 
-    if (category && category !== "all" && product.category !== category) {
+    if (categories && categories.length > 0) {
+      if (!categories.includes(product.category)) {
+        return false;
+      }
+    } else if (category && category !== "all" && product.category !== category) {
       return false;
     }
 
