@@ -54,7 +54,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--brand-primary)]/80 hover:shadow-xl hover:shadow-black/60">
+    <article className="group flex w-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--brand-primary)]/80 hover:shadow-xl hover:shadow-black/60">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--bg-charcoal)]">
         <Link
           href={`/products/${product.slug}`}

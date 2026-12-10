@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { PackageSearch } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUp, Loader2, PackageSearch } from "lucide-react";
 import { filterAndSortProducts } from "@/modules/catalog/domain/filter-products";
 import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
 import type { Category, Product, SortOption } from "@/modules/catalog/domain/types";
@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { FilterBar, type CategoryCountKey } from "./FilterBar";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
+
+const PAGE_SIZE = 16;
 
 export interface CatalogClientProps {
   initialProducts: readonly Product[];
@@ -20,7 +22,9 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const categoryCounts = useMemo(() => {
     const base = inStockOnly
@@ -58,14 +62,56 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
     [initialProducts, selectedCategories, searchQuery, sortBy, inStockOnly],
   );
 
+  const visibleProducts = useMemo(
+    () => filteredProducts.slice(0, visibleCount),
+    [filteredProducts, visibleCount],
+  );
+
+  const hasMore = visibleProducts.length < filteredProducts.length;
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(filteredProducts.length, prev + PAGE_SIZE));
+        }
+      },
+      { rootMargin: "260px 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, filteredProducts.length]);
+
   const handleToggleCategory = (category: Category) => {
     setSelectedCategories((prev) =>
       prev.includes(category) ? prev.filter((item) => item !== category) : [...prev, category],
     );
+    setVisibleCount(PAGE_SIZE);
   };
 
   const handleSelectAllCategories = () => {
     setSelectedCategories([]);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSortChange = (sort: SortOption) => {
+    setSortBy(sort);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleInStockOnlyChange = (value: boolean) => {
+    setInStockOnly(value);
+    setVisibleCount(PAGE_SIZE);
   };
 
   const handleResetFilters = () => {
@@ -73,6 +119,11 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
     setSearchQuery("");
     setSortBy("featured");
     setInStockOnly(false);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => Math.min(filteredProducts.length, prev + PAGE_SIZE));
   };
 
   return (
@@ -84,11 +135,11 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
         onToggleCategory={handleToggleCategory}
         onSelectAllCategories={handleSelectAllCategories}
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={handleSearchChange}
         sortBy={sortBy}
-        onSortChange={setSortBy}
+        onSortChange={handleSortChange}
         inStockOnly={inStockOnly}
-        onInStockOnlyChange={setInStockOnly}
+        onInStockOnlyChange={handleInStockOnlyChange}
         onResetFilters={handleResetFilters}
         resultCount={filteredProducts.length}
       />
@@ -107,15 +158,49 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickView={(item) => setQuickViewProduct(item)}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+            {visibleProducts.map((product) => (
+              <div key={product.id} className="flex animate-[fadeIn_240ms_ease-out]">
+                <ProductCard
+                  product={product}
+                  onQuickView={(item) => setQuickViewProduct(item)}
+                />
+              </div>
+            ))}
+          </div>
+
+          {hasMore ? (
+            <div
+              ref={sentinelRef}
+              className="flex flex-col items-center justify-center gap-3 py-6 text-center"
+            >
+              <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)]">
+                <Loader2 className="h-4 w-4 animate-spin text-[var(--brand-primary)]" />
+                <span>
+                  Mostrando {visibleProducts.length} de {filteredProducts.length} piezas
+                </span>
+              </div>
+              <Button variant="outline" size="sm" onClick={handleLoadMore}>
+                Cargar más piezas
+              </Button>
+            </div>
+          ) : filteredProducts.length > PAGE_SIZE ? (
+            <div className="flex flex-col items-center justify-center gap-2 border-t border-[var(--border-subtle)] pt-6 text-center sm:flex-row sm:gap-4">
+              <p className="text-xs text-[var(--text-secondary)]">
+                Has visto las {filteredProducts.length} piezas
+              </p>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+                Volver arriba
+              </button>
+            </div>
+          ) : null}
+        </>
       )}
 
       <ProductModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
