@@ -1,14 +1,13 @@
 "use client";
 
 import { Check, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
-import type { Category, SortOption } from "@/modules/catalog/domain/types";
-import { CATEGORY_LABELS } from "@/modules/catalog/schemas/product.schema";
+import type { Category, CategoryRecord, SortOption } from "@/modules/catalog/domain/types";
 import { Input } from "@/components/ui/Input";
 
 export type CategoryCountKey = Category | "all";
 
 export interface FilterBarProps {
-  categories: readonly Category[];
+  categories: readonly CategoryRecord[];
   categoryCounts: Record<CategoryCountKey, number>;
   selectedCategories: readonly Category[];
   onToggleCategory: (category: Category) => void;
@@ -154,20 +153,20 @@ export function FilterBar({
               isAllSelected ? "text-white/80" : "text-[var(--text-secondary)]/80",
             ].join(" ")}
           >
-            {categoryCounts.all}
+            {categoryCounts.all ?? 0}
           </span>
         </button>
 
         {categories.map((category) => {
-          const active = selectedCategories.includes(category);
-          const count = categoryCounts[category] ?? 0;
+          const active = selectedCategories.includes(category.slug);
+          const count = categoryCounts[category.slug] ?? 0;
 
           return (
             <button
-              key={category}
+              key={category.id}
               type="button"
               aria-pressed={active}
-              onClick={() => onToggleCategory(category)}
+              onClick={() => onToggleCategory(category.slug)}
               className={[
                 "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]",
@@ -177,7 +176,7 @@ export function FilterBar({
               ].join(" ")}
             >
               {active ? <Check className="h-3 w-3" /> : null}
-              <span>{CATEGORY_LABELS[category]}</span>
+              <span>{category.name}</span>
               <span
                 className={[
                   "text-[10px] tabular-nums",

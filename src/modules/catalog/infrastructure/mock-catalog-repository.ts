@@ -1,16 +1,13 @@
 import type { CatalogRepository } from "../domain/catalog-repository";
 import { filterAndSortProducts } from "../domain/filter-products";
-import type { CatalogFilter, Category, Product } from "../domain/types";
+import type { CatalogFilter, CategoryRecord, Product } from "../domain/types";
 import {
+  CATEGORY_LABELS,
   CatalogFilterSchema,
-  CategorySchema,
+  DEFAULT_CATEGORY_SLUGS,
   ProductSlugSchema,
 } from "../schemas/product.schema";
 import { SEED_PRODUCTS } from "./seed-products";
-
-export function isProductInStock(product: Product): boolean {
-  return product.variants.some((variant) => variant.stock > 0);
-}
 
 export class MockCatalogRepository implements CatalogRepository {
   private readonly products: readonly Product[];
@@ -35,16 +32,12 @@ export class MockCatalogRepository implements CatalogRepository {
     return found ?? null;
   }
 
-  async listCategories(): Promise<Category[]> {
-    return [...CategorySchema.options];
+  async listCategories(): Promise<CategoryRecord[]> {
+    return DEFAULT_CATEGORY_SLUGS.map((slug, idx) => ({
+      id: `mock-cat-${slug}`,
+      slug,
+      name: CATEGORY_LABELS[slug] ?? slug,
+      displayOrder: idx + 1,
+    }));
   }
-}
-
-let defaultRepository: CatalogRepository | null = null;
-
-export function getCatalogRepository(): CatalogRepository {
-  if (!defaultRepository) {
-    defaultRepository = new MockCatalogRepository();
-  }
-  return defaultRepository;
 }

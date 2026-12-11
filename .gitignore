@@ -43,3 +43,6 @@ next-env.d.ts
 /files/
 *.xlsm
 *.xlsx
+
+# local uploaded product images
+/public/images/uploads/

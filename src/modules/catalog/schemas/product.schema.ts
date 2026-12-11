@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const CategorySchema = z.enum([
+export const DEFAULT_CATEGORY_SLUGS = [
   "dresses",
   "skirts",
   "corsets",
@@ -10,7 +10,22 @@ export const CategorySchema = z.enum([
   "belts",
   "hosiery",
   "accessories",
-]);
+] as const;
+
+export const CategorySchema = z
+  .string()
+  .trim()
+  .min(2)
+  .max(64)
+  .regex(/^[a-z0-9-]+$/, "Invalid category slug");
+
+export const CategoryRecordSchema = z.object({
+  id: z.string().min(1),
+  slug: CategorySchema,
+  name: z.string().trim().min(2).max(100),
+  displayOrder: z.number().int().min(0),
+  productCount: z.number().int().min(0).optional(),
+});
 
 export const ProductTagSchema = z.enum(["new", "featured"]);
 
@@ -62,13 +77,14 @@ export const CatalogFilterSchema = z.object({
 });
 
 export type Category = z.infer<typeof CategorySchema>;
+export type CategoryRecord = z.infer<typeof CategoryRecordSchema>;
 export type ProductTag = z.infer<typeof ProductTagSchema>;
 export type SortOption = z.infer<typeof SortOptionSchema>;
 export type ProductVariant = z.infer<typeof ProductVariantSchema>;
 export type Product = z.infer<typeof ProductSchema>;
 export type CatalogFilter = z.infer<typeof CatalogFilterSchema>;
 
-export const CATEGORY_LABELS: Record<Category, string> = {
+export const CATEGORY_LABELS: Record<string, string> = {
   dresses: "Vestidos",
   skirts: "Faldas",
   corsets: "Corset",
@@ -79,6 +95,13 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   hosiery: "Medias",
   accessories: "Accesorios",
 };
+
+export function getCategoryLabel(
+  slug: string,
+  customMap?: Readonly<Record<string, string>>,
+): string {
+  return customMap?.[slug] ?? CATEGORY_LABELS[slug] ?? slug;
+}
 
 export const TAG_LABELS: Record<ProductTag, string> = {
   new: "Nuevo",

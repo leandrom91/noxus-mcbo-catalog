@@ -6,16 +6,17 @@ import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { formatPrice } from "@/config/brand";
 import type { Product } from "@/modules/catalog/domain/types";
-import { CATEGORY_LABELS, TAG_LABELS } from "@/modules/catalog/schemas/product.schema";
+import { TAG_LABELS, getCategoryLabel } from "@/modules/catalog/schemas/product.schema";
 import { Badge } from "@/components/ui/Badge";
 import { VariantPurchaseBox } from "./VariantPurchaseBox";
 
 export interface ProductModalProps {
   product: Product | null;
+  categoryLabelMap?: Readonly<Record<string, string>>;
   onClose: () => void;
 }
 
-export function ProductModal({ product, onClose }: ProductModalProps) {
+export function ProductModal({ product, categoryLabelMap, onClose }: ProductModalProps) {
   useEffect(() => {
     if (!product) return;
 
@@ -76,7 +77,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           <div className="flex flex-col justify-between p-5 sm:p-6">
             <div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <Badge variant="neutral">{CATEGORY_LABELS[product.category]}</Badge>
+                <Badge variant="neutral">
+                  {getCategoryLabel(product.category, categoryLabelMap)}
+                </Badge>
                 {product.tags.map((tag) => (
                   <Badge key={tag} variant={tag === "featured" ? "accent" : "dark"}>
                     {TAG_LABELS[tag]}

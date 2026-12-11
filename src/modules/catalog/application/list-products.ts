@@ -1,6 +1,6 @@
 import type { CatalogRepository } from "../domain/catalog-repository";
 import type { CatalogFilter, Product } from "../domain/types";
-import { getCatalogRepository } from "../infrastructure/mock-catalog-repository";
+import { getCatalogRepository } from "../infrastructure/catalog-repository-factory";
 
 export async function listProducts(
   filters?: CatalogFilter,

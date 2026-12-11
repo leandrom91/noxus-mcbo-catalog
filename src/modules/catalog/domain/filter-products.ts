@@ -1,5 +1,9 @@
-import { CATEGORY_LABELS } from "../schemas/product.schema";
+import { getCategoryLabel } from "../schemas/product.schema";
 import type { CatalogFilter, Product } from "./types";
+
+export function isProductInStock(product: Product): boolean {
+  return product.variants.some((variant) => variant.stock > 0);
+}
 
 export function filterAndSortProducts(
   products: readonly Product[],
@@ -32,7 +36,7 @@ export function filterAndSortProducts(
         product.shortDescription,
         product.description,
         product.category,
-        CATEGORY_LABELS[product.category],
+        getCategoryLabel(product.category),
         product.material ?? "",
         skus,
         sizes,

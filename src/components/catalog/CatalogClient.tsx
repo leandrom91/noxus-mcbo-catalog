@@ -2,9 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, Loader2, PackageSearch } from "lucide-react";
-import { filterAndSortProducts } from "@/modules/catalog/domain/filter-products";
-import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
-import type { Category, Product, SortOption } from "@/modules/catalog/domain/types";
+import { filterAndSortProducts, isProductInStock } from "@/modules/catalog/domain/filter-products";
+import type { Category, CategoryRecord, Product, SortOption } from "@/modules/catalog/domain/types";
 import { Button } from "@/components/ui/Button";
 import { FilterBar, type CategoryCountKey } from "./FilterBar";
 import { ProductCard } from "./ProductCard";
@@ -14,7 +13,7 @@ const PAGE_SIZE = 16;
 
 export interface CatalogClientProps {
   initialProducts: readonly Product[];
-  categories: readonly Category[];
+  categories: readonly CategoryRecord[];
 }
 
 export function CatalogClient({ initialProducts, categories }: CatalogClientProps) {
@@ -26,6 +25,14 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
+  const categoryLabelMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const c of categories) {
+      map[c.slug] = c.name;
+    }
+    return map;
+  }, [categories]);
+
   const categoryCounts = useMemo(() => {
     const base = inStockOnly
       ? initialProducts.filter((product) => isProductInStock(product))
@@ -33,23 +40,23 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
 
     const counts: Record<CategoryCountKey, number> = {
       all: base.length,
-      dresses: 0,
-      skirts: 0,
-      corsets: 0,
-      tops: 0,
-      pants: 0,
-      bodysuits: 0,
-      belts: 0,
-      hosiery: 0,
-      accessories: 0,
     };
 
+    for (const c of categories) {
+      counts[c.slug] = 0;
+    }
+
     for (const product of base) {
-      counts[product.category] += 1;
+      counts[product.category] = (counts[product.category] ?? 0) + 1;
     }
 
     return counts;
-  }, [initialProducts, inStockOnly]);
+  }, [initialProducts, categories, inStockOnly]);
+
+  const visibleCategories = useMemo(
+    () => categories.filter((c) => (categoryCounts[c.slug] ?? 0) > 0),
+    [categories, categoryCounts],
+  );
 
   const filteredProducts = useMemo(
     () =>
@@ -111,6 +118,12 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
 
   const handleInStockOnlyChange = (value: boolean) => {
     setInStockOnly(value);
+    if (value) {
+      const inStockSlugs = new Set(
+        initialProducts.filter((p) => isProductInStock(p)).map((p) => p.category),
+      );
+      setSelectedCategories((prev) => prev.filter((slug) => inStockSlugs.has(slug)));
+    }
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -129,7 +142,7 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
   return (
     <div className="space-y-5">
       <FilterBar
-        categories={categories}
+        categories={visibleCategories}
         categoryCounts={categoryCounts}
         selectedCategories={selectedCategories}
         onToggleCategory={handleToggleCategory}
@@ -164,6 +177,7 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
               <div key={product.id} className="flex animate-[fadeIn_240ms_ease-out]">
                 <ProductCard
                   product={product}
+                  categoryLabelMap={categoryLabelMap}
                   onQuickView={(item) => setQuickViewProduct(item)}
                 />
               </div>
@@ -203,7 +217,11 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
         </>
       )}
 
-      <ProductModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
+      <ProductModal
+        product={quickViewProduct}
+        categoryLabelMap={categoryLabelMap}
+        onClose={() => setQuickViewProduct(null)}
+      />
     </div>
   );
 }

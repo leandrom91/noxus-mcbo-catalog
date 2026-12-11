@@ -1,6 +1,6 @@
 import type { CatalogRepository } from "../domain/catalog-repository";
 import type { Product } from "../domain/types";
-import { getCatalogRepository } from "../infrastructure/mock-catalog-repository";
+import { getCatalogRepository } from "../infrastructure/catalog-repository-factory";
 import { ProductSlugSchema } from "../schemas/product.schema";
 
 export async function getProductBySlug(

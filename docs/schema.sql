@@ -1,11 +1,11 @@
 -- ============================================================================
 -- @noxus_mcbo — PostgreSQL Relational Schema (Phase 2)
--- Compatible with Neon / Supabase / PostgreSQL 15+
+-- Compatible with Local PostgreSQL 15+, Neon, and Supabase
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
--- Allowed roles for user accounts and future admin dashboard access
+-- Allowed roles for user accounts and admin dashboard access
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'user_role') THEN
@@ -14,7 +14,7 @@ BEGIN
 END
 $$;
 
--- Users and RBAC roles (Phase 2 authentication & admin panel)
+-- Users and RBAC roles
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email VARCHAR(255) NOT NULL UNIQUE,
@@ -46,8 +46,8 @@ CREATE TABLE IF NOT EXISTS products (
   description TEXT NOT NULL,
   price_cents INTEGER NOT NULL CHECK (price_cents > 0),
   compare_at_price_cents INTEGER CHECK (compare_at_price_cents IS NULL OR compare_at_price_cents > 0),
-  material VARCHAR(120) NOT NULL,
-  fit VARCHAR(120) NOT NULL,
+  material VARCHAR(120),
+  fit VARCHAR(120),
   tags TEXT[] NOT NULL DEFAULT '{}',
   images TEXT[] NOT NULL DEFAULT '{}',
   is_featured BOOLEAN NOT NULL DEFAULT FALSE,
@@ -57,21 +57,33 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Product variants by size, color, and independent inventory count
+-- Product variants by size, optional color, and independent inventory count
 CREATE TABLE IF NOT EXISTS product_variants (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-  sku VARCHAR(64) NOT NULL UNIQUE,
+  sku VARCHAR(64) NOT NULL,
   size VARCHAR(32) NOT NULL,
-  color_name VARCHAR(64) NOT NULL,
-  color_hex CHAR(7) NOT NULL CHECK (color_hex ~ '^#[0-9A-Fa-f]{6}$'),
+  color_name VARCHAR(64),
+  color_hex CHAR(7) CHECK (color_hex IS NULL OR color_hex ~ '^#[0-9A-Fa-f]{6}$'),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT uq_product_size_color UNIQUE (product_id, size, color_name)
+  CONSTRAINT uq_product_sku_size UNIQUE (product_id, sku, size)
 );
 
--- Indexes for frequent catalog queries and filters
+-- Security & administrative audit trail
+CREATE TABLE IF NOT EXISTS admin_audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  actor_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+  action VARCHAR(64) NOT NULL,
+  entity_type VARCHAR(64) NOT NULL,
+  entity_id VARCHAR(120) NOT NULL,
+  diff_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  ip_hash CHAR(64),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Indexes for frequent catalog queries and security audits
 CREATE INDEX IF NOT EXISTS idx_products_category_active
   ON products (category_id, is_active);
 
@@ -83,3 +95,6 @@ CREATE INDEX IF NOT EXISTS idx_product_variants_product_id
 
 CREATE INDEX IF NOT EXISTS idx_users_role
   ON users (role) WHERE is_active = TRUE;
+
+CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created_at
+  ON admin_audit_logs (created_at DESC);

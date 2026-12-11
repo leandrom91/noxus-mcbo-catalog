@@ -2,17 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BRAND_CONFIG, formatPrice } from "@/config/brand";
 import { getProductBySlug } from "@/modules/catalog/application/get-product-by-slug";
-import { listProducts } from "@/modules/catalog/application/list-products";
 import { ProductSlugSchema } from "@/modules/catalog/schemas/product.schema";
 import { ProductDetailClient } from "@/components/catalog/ProductDetailClient";
 
+export const dynamic = "force-dynamic";
+
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
-  const products = await listProducts();
-  return products.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {

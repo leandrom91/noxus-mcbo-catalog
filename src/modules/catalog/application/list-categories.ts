@@ -1,9 +1,9 @@
 import type { CatalogRepository } from "../domain/catalog-repository";
-import type { Category } from "../domain/types";
-import { getCatalogRepository } from "../infrastructure/mock-catalog-repository";
+import type { CategoryRecord } from "../domain/types";
+import { getCatalogRepository } from "../infrastructure/catalog-repository-factory";
 
 export async function listCategories(
   repository: CatalogRepository = getCatalogRepository(),
-): Promise<Category[]> {
+): Promise<CategoryRecord[]> {
   return repository.listCategories();
 }

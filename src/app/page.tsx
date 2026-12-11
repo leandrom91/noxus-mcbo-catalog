@@ -3,6 +3,8 @@ import { listCategories } from "@/modules/catalog/application/list-categories";
 import { listProducts } from "@/modules/catalog/application/list-products";
 import { CatalogClient } from "@/components/catalog/CatalogClient";
 
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [products, categories] = await Promise.all([listProducts(), listCategories()]);
 

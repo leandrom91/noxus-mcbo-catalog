@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Layers, Ruler, Tag } from "lucide-react";
 import { BRAND_CONFIG, formatPrice } from "@/config/brand";
+import { isProductInStock } from "@/modules/catalog/domain/filter-products";
 import type { Product } from "@/modules/catalog/domain/types";
-import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
-import { CATEGORY_LABELS, TAG_LABELS } from "@/modules/catalog/schemas/product.schema";
+import { TAG_LABELS, getCategoryLabel } from "@/modules/catalog/schemas/product.schema";
 import { Badge } from "@/components/ui/Badge";
 import { VariantPurchaseBox } from "./VariantPurchaseBox";
 
@@ -48,7 +48,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
 
         <div className="flex flex-col justify-center md:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="neutral">{CATEGORY_LABELS[product.category]}</Badge>
+            <Badge variant="neutral">{getCategoryLabel(product.category)}</Badge>
             {!inStock ? (
               <Badge variant="error">Agotado</Badge>
             ) : totalStock === 1 ? (
@@ -92,7 +92,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                   Categoría
                 </dt>
                 <dd className="mt-0.5 text-xs font-semibold text-[var(--text-primary)]">
-                  {CATEGORY_LABELS[product.category]}
+                  {getCategoryLabel(product.category)}
                 </dd>
               </div>
             </div>

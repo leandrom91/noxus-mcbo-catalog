@@ -5,18 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Eye, Plus } from "lucide-react";
 import { formatPrice } from "@/config/brand";
+import { isProductInStock } from "@/modules/catalog/domain/filter-products";
 import type { Product } from "@/modules/catalog/domain/types";
-import { isProductInStock } from "@/modules/catalog/infrastructure/mock-catalog-repository";
-import { CATEGORY_LABELS } from "@/modules/catalog/schemas/product.schema";
+import { getCategoryLabel } from "@/modules/catalog/schemas/product.schema";
 import { Badge } from "@/components/ui/Badge";
 import { useCart } from "./CartProvider";
 
 export interface ProductCardProps {
   product: Product;
+  categoryLabelMap?: Readonly<Record<string, string>>;
   onQuickView: (product: Product) => void;
 }
 
-export function ProductCard({ product, onQuickView }: ProductCardProps) {
+export function ProductCard({ product, categoryLabelMap, onQuickView }: ProductCardProps) {
   const { items, addItem } = useCart();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef<number | null>(null);
@@ -100,7 +101,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
         <div>
           <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[var(--text-secondary)]">
             <span className="truncate uppercase tracking-wider">
-              {CATEGORY_LABELS[product.category]}
+              {getCategoryLabel(product.category, categoryLabelMap)}
             </span>
             {primaryVariant ? (
               <span className="shrink-0 font-mono text-[10px]">{primaryVariant.sku}</span>
