@@ -17,5 +17,10 @@ export default async function AdminLoginPage() {
     redirect("/admin");
   }
 
-  return <AdminLoginForm databaseReady={isDatabaseConfigured()} />;
+  return (
+    <AdminLoginForm
+      databaseReady={isDatabaseConfigured()}
+      isDevelopment={process.env.NODE_ENV !== "production"}
+    />
+  );
 }

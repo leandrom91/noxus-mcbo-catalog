@@ -11,9 +11,10 @@ import { Input } from "@/components/ui/Input";
 
 export interface AdminLoginFormProps {
   databaseReady: boolean;
+  isDevelopment: boolean;
 }
 
-export function AdminLoginForm({ databaseReady }: AdminLoginFormProps) {
+export function AdminLoginForm({ databaseReady, isDevelopment }: AdminLoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -68,18 +69,24 @@ export function AdminLoginForm({ databaseReady }: AdminLoginFormProps) {
           Acceso Administrativo
         </h1>
         <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-          Sesión protegida con firma HMAC-SHA256, cookie HttpOnly y control de intentos.
+          Ingresa tus credenciales autorizadas para gestionar el catálogo.
         </p>
 
         {!databaseReady ? (
-          <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200">
-            <p className="font-semibold">Base de datos no conectada todavía</p>
-            <p className="mt-1 text-amber-200/85">
-              Configura <code className="font-mono">DATABASE_URL</code> en{" "}
-              <code className="font-mono">.env.local</code> y ejecuta{" "}
-              <code className="font-mono">npm run db:seed</code> antes de iniciar sesión.
-            </p>
-          </div>
+          isDevelopment ? (
+            <div className="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+              <p className="font-semibold">Base de datos no conectada todavía</p>
+              <p className="mt-1 text-amber-200/85">
+                Configura <code className="font-mono">DATABASE_URL</code> en{" "}
+                <code className="font-mono">.env.local</code> y ejecuta{" "}
+                <code className="font-mono">npm run db:seed</code> antes de iniciar sesión.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-xs text-[var(--text-secondary)]">
+              El acceso administrativo no está disponible temporalmente.
+            </div>
+          )
         ) : null}
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">

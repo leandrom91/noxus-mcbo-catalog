@@ -4,9 +4,24 @@ declare global {
   var __noxusPgPool: Pool | undefined;
 }
 
+function getDatabaseConnectionString(): string | undefined {
+  const candidates = [
+    process.env.DATABASE_URL?.trim(),
+    process.env.POSTGRES_URL_NON_POOLING?.trim(),
+    process.env.POSTGRES_URL?.trim(),
+  ];
+
+  for (const candidate of candidates) {
+    if (candidate && (candidate.startsWith("postgres://") || candidate.startsWith("postgresql://"))) {
+      return candidate;
+    }
+  }
+
+  return undefined;
+}
+
 export function isDatabaseConfigured(): boolean {
-  const url = process.env.DATABASE_URL?.trim();
-  return Boolean(url && (url.startsWith("postgres://") || url.startsWith("postgresql://")));
+  return Boolean(getDatabaseConnectionString());
 }
 
 function shouldUseSsl(connectionString: string): boolean {
@@ -34,9 +49,9 @@ function normalizeConnectionString(connectionString: string, useSsl: boolean): s
 }
 
 export function getDbPool(): Pool {
-  const connectionString = process.env.DATABASE_URL?.trim();
+  const connectionString = getDatabaseConnectionString();
   if (!connectionString) {
-    throw new Error("DATABASE_URL is not configured");
+    throw new Error("Database connection string is not configured");
   }
 
   if (!globalThis.__noxusPgPool) {

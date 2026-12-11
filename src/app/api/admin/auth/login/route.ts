@@ -26,10 +26,11 @@ export async function POST(request: Request) {
   }
 
   if (!isDatabaseConfigured()) {
-    return NextResponse.json(
-      { error: "Base de datos no configurada. Configura DATABASE_URL en .env.local." },
-      { status: 503, headers: corsHeaders },
-    );
+    const message =
+      process.env.NODE_ENV === "production"
+        ? "Servicio temporalmente no disponible."
+        : "Base de datos no configurada. Configura DATABASE_URL en .env.local.";
+    return NextResponse.json({ error: message }, { status: 503, headers: corsHeaders });
   }
 
   const clientIp = getClientIp(request);
@@ -68,54 +69,63 @@ export async function POST(request: Request) {
   }
 
   const emailNormalized = parsed.data.email.toLowerCase();
-  const pool = getDbPool();
 
-  const userRes = await pool.query<{
-    id: string;
-    email: string;
-    password_hash: string | null;
-    role: string;
-    is_active: boolean;
-  }>(
-    `SELECT id, email, password_hash, role::text, is_active
-     FROM users
-     WHERE LOWER(email) = $1
-     LIMIT 1`,
-    [emailNormalized],
-  );
+  try {
+    const pool = getDbPool();
 
-  const user = userRes.rows[0];
-  const passwordValid =
-    user && user.password_hash ? await verifyPassword(parsed.data.password, user.password_hash) : false;
+    const userRes = await pool.query<{
+      id: string;
+      email: string;
+      password_hash: string | null;
+      role: string;
+      is_active: boolean;
+    }>(
+      `SELECT id, email, password_hash, role::text, is_active
+       FROM users
+       WHERE LOWER(email) = $1
+       LIMIT 1`,
+      [emailNormalized],
+    );
 
-  if (!user || !user.is_active || !passwordValid || (user.role !== "admin" && user.role !== "editor")) {
+    const user = userRes.rows[0];
+    const passwordValid =
+      user && user.password_hash ? await verifyPassword(parsed.data.password, user.password_hash) : false;
+
+    if (!user || !user.is_active || !passwordValid || (user.role !== "admin" && user.role !== "editor")) {
+      return NextResponse.json(
+        { error: "Credenciales incorrectas" },
+        { status: 401, headers: corsHeaders },
+      );
+    }
+
+    rateLimiter.reset(ipKey);
+
+    const { token, sessionId } = createSignedSessionValue({
+      id: user.id,
+      role: user.role,
+    });
+    const csrfToken = createCsrfToken(sessionId);
+
+    await recordAdminAuditLog({
+      actorUserId: user.id,
+      action: "auth.login",
+      entityType: "user",
+      entityId: user.id,
+      diff: { email: user.email, role: user.role },
+      ipHash: hashIp(clientIp),
+    });
+
+    const response = NextResponse.json(
+      { ok: true, csrfToken },
+      { status: 200, headers: corsHeaders },
+    );
+    response.cookies.set(ADMIN_SESSION_COOKIE, token, getSessionCookieOptions());
+    return response;
+  } catch (error) {
+    console.error("[admin/login] Authentication error:", error);
     return NextResponse.json(
-      { error: "Credenciales incorrectas" },
-      { status: 401, headers: corsHeaders },
+      { error: "No se pudo completar el inicio de sesión. Intenta de nuevo." },
+      { status: 500, headers: corsHeaders },
     );
   }
-
-  rateLimiter.reset(ipKey);
-
-  const { token, sessionId } = createSignedSessionValue({
-    id: user.id,
-    role: user.role,
-  });
-  const csrfToken = createCsrfToken(sessionId);
-
-  await recordAdminAuditLog({
-    actorUserId: user.id,
-    action: "auth.login",
-    entityType: "user",
-    entityId: user.id,
-    diff: { email: user.email, role: user.role },
-    ipHash: hashIp(clientIp),
-  });
-
-  const response = NextResponse.json(
-    { ok: true, csrfToken },
-    { status: 200, headers: corsHeaders },
-  );
-  response.cookies.set(ADMIN_SESSION_COOKIE, token, getSessionCookieOptions());
-  return response;
 }
