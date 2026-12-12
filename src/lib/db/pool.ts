@@ -4,12 +4,22 @@ declare global {
   var __noxusPgPool: Pool | undefined;
 }
 
+function isServerlessRuntime(): boolean {
+  return Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+}
+
 function getDatabaseConnectionString(): string | undefined {
-  const candidates = [
-    process.env.DATABASE_URL?.trim(),
-    process.env.POSTGRES_URL_NON_POOLING?.trim(),
-    process.env.POSTGRES_URL?.trim(),
-  ];
+  const candidates = isServerlessRuntime()
+    ? [
+        process.env.POSTGRES_URL?.trim(),
+        process.env.DATABASE_URL?.trim(),
+        process.env.POSTGRES_URL_NON_POOLING?.trim(),
+      ]
+    : [
+        process.env.DATABASE_URL?.trim(),
+        process.env.POSTGRES_URL?.trim(),
+        process.env.POSTGRES_URL_NON_POOLING?.trim(),
+      ];
 
   for (const candidate of candidates) {
     if (candidate && (candidate.startsWith("postgres://") || candidate.startsWith("postgresql://"))) {
@@ -36,12 +46,21 @@ function shouldUseSsl(connectionString: string): boolean {
   );
 }
 
-function normalizeConnectionString(connectionString: string, useSsl: boolean): string {
-  if (!useSsl) return connectionString;
+function normalizeConnectionString(
+  connectionString: string,
+  useSsl: boolean,
+  isServerless: boolean,
+): string {
   try {
     const parsed = new URL(connectionString);
-    // Strip sslmode so pg-connection-string does not override our Pool ssl config with verify-full
-    parsed.searchParams.delete("sslmode");
+    if (useSsl) {
+      // Strip sslmode so pg-connection-string does not override our Pool ssl config with verify-full
+      parsed.searchParams.delete("sslmode");
+    }
+    if (isServerless && parsed.hostname.endsWith(".pooler.supabase.com") && parsed.port === "5432") {
+      // Serverless functions should use Supavisor Transaction Mode (6543) to avoid Session Mode caps
+      parsed.port = "6543";
+    }
     return parsed.toString();
   } catch {
     return connectionString;
@@ -55,13 +74,15 @@ export function getDbPool(): Pool {
   }
 
   if (!globalThis.__noxusPgPool) {
+    const isServerless = isServerlessRuntime();
     const useSsl = shouldUseSsl(connectionString);
-    const normalizedUrl = normalizeConnectionString(connectionString, useSsl);
+    const normalizedUrl = normalizeConnectionString(connectionString, useSsl, isServerless);
     globalThis.__noxusPgPool = new Pool({
       connectionString: normalizedUrl,
-      max: 10,
-      idleTimeoutMillis: 30_000,
+      max: isServerless ? 3 : 5,
+      idleTimeoutMillis: isServerless ? 5_000 : 15_000,
       connectionTimeoutMillis: 10_000,
+      allowExitOnIdle: isServerless,
       ssl: useSsl ? { rejectUnauthorized: false } : false,
     });
   }

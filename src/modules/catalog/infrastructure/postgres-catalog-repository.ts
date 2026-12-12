@@ -265,6 +265,7 @@ export async function createAdminProduct(
 ): Promise<AdminProductRecord> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -344,8 +345,9 @@ export async function createAdminProduct(
     );
 
     await client.query("COMMIT");
+    committed = true;
 
-    const loaded = await pool.query<DbProductRow>(
+    const loaded = await client.query<DbProductRow>(
       `${BASE_PRODUCT_SELECT}
        WHERE p.id = $1
        GROUP BY p.id, c.slug
@@ -360,7 +362,13 @@ export async function createAdminProduct(
 
     return mapDbRowToProduct(createdRow);
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
@@ -375,6 +383,7 @@ export async function updateAdminProduct(
 ): Promise<AdminProductRecord | null> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -478,8 +487,9 @@ export async function updateAdminProduct(
     );
 
     await client.query("COMMIT");
+    committed = true;
 
-    const loaded = await pool.query<DbProductRow>(
+    const loaded = await client.query<DbProductRow>(
       `${BASE_PRODUCT_SELECT}
        WHERE p.id = $1
        GROUP BY p.id, c.slug
@@ -490,7 +500,13 @@ export async function updateAdminProduct(
     const row = loaded.rows[0];
     return row ? mapDbRowToProduct(row) : null;
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
@@ -504,6 +520,7 @@ export async function deleteAdminProduct(
 ): Promise<{ slug: string } | null> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -525,9 +542,16 @@ export async function deleteAdminProduct(
     );
 
     await client.query("COMMIT");
+    committed = true;
     return { slug: deleted.slug };
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
@@ -559,6 +583,7 @@ export async function createAdminCategory(
 ): Promise<CategoryRecord> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -604,9 +629,16 @@ export async function createAdminCategory(
     );
 
     await client.query("COMMIT");
+    committed = true;
     return mapDbRowToCategory({ ...created, product_count: 0 });
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
@@ -621,6 +653,7 @@ export async function updateAdminCategory(
 ): Promise<CategoryRecord | null> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -680,12 +713,19 @@ export async function updateAdminCategory(
     );
 
     await client.query("COMMIT");
+    committed = true;
     return mapDbRowToCategory({
       ...updated,
       product_count: Number(countRes.rows[0]?.count ?? "0"),
     });
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
@@ -699,6 +739,7 @@ export async function deleteAdminCategory(
 ): Promise<boolean> {
   const pool = getDbPool();
   const client = await pool.connect();
+  let committed = false;
 
   try {
     await client.query("BEGIN");
@@ -731,9 +772,16 @@ export async function deleteAdminCategory(
     );
 
     await client.query("COMMIT");
+    committed = true;
     return true;
   } catch (err) {
-    await client.query("ROLLBACK");
+    if (!committed) {
+      try {
+        await client.query("ROLLBACK");
+      } catch {
+        // Ignore rollback failure on an already-closed connection
+      }
+    }
     throw err;
   } finally {
     client.release();
