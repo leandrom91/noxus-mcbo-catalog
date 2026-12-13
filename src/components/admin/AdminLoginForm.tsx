@@ -49,7 +49,7 @@ export function AdminLoginForm({ databaseReady, isDevelopment }: AdminLoginFormP
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-md flex-col justify-center px-4 py-10">
+    <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4 py-10">
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl shadow-black/60 sm:p-8">
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-5">
           <div className="flex items-center gap-3">

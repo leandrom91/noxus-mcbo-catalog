@@ -639,6 +639,8 @@ export function AdminDashboardClient({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[#343434] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
           >
             <ExternalLink className="h-3.5 w-3.5" />
