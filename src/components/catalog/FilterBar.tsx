@@ -58,7 +58,7 @@ export function FilterBar({
             type="search"
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Buscar prenda, talla o código (ej. V001)..."
+            placeholder="Buscar prenda o talla..."
             aria-label="Buscar productos"
             leadingIcon={<Search className="h-4 w-4" />}
             trailingAction={
@@ -131,7 +131,7 @@ export function FilterBar({
 
       <div
         role="group"
-        aria-label="Categorías (selección múltiple)"
+        aria-label="Categorías"
         className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <button
@@ -175,7 +175,6 @@ export function FilterBar({
                   : "border border-[var(--border-subtle)] bg-[#343434] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)]",
               ].join(" ")}
             >
-              {active ? <Check className="h-3 w-3" /> : null}
               <span>{category.name}</span>
               <span
                 className={[

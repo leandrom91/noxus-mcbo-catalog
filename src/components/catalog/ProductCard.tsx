@@ -103,9 +103,6 @@ export function ProductCard({ product, categoryLabelMap, onQuickView }: ProductC
             <span className="truncate uppercase tracking-wider">
               {getCategoryLabel(product.category, categoryLabelMap)}
             </span>
-            {primaryVariant ? (
-              <span className="shrink-0 font-mono text-[10px]">{primaryVariant.sku}</span>
-            ) : null}
           </div>
 
           <Link

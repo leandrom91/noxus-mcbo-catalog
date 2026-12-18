@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { formatPrice } from "@/config/brand";
+import { stripInternalCodeFromText } from "@/modules/catalog/domain/format-public-text";
 import type {
   AdminProductRecord,
   Category,
@@ -56,6 +57,7 @@ interface ProductFormState {
   id: string | null;
   variantId: string | null;
   name: string;
+  description: string;
   category: Category;
   sku: string;
   size: string;
@@ -114,6 +116,7 @@ export function AdminDashboardClient({
     id: null,
     variantId: null,
     name: "",
+    description: "",
     category: initialCategories[0]?.slug ?? "dresses",
     sku: "",
     size: "Unitalla",
@@ -342,6 +345,7 @@ export function AdminDashboardClient({
       id: null,
       variantId: null,
       name: "",
+      description: "",
       category: categories[0]?.slug ?? "dresses",
       sku: "",
       size: "Unitalla",
@@ -360,6 +364,7 @@ export function AdminDashboardClient({
       id: product.id,
       variantId: v?.id ?? null,
       name: product.name,
+      description: stripInternalCodeFromText(product.description),
       category: product.category,
       sku: v?.sku ?? "",
       size: v?.size ?? "Unitalla",
@@ -411,6 +416,15 @@ export function AdminDashboardClient({
     const parsedUsd = Number.parseFloat(productForm.priceUsd);
     const priceCents = Number.isFinite(parsedUsd) ? Math.round(parsedUsd * 100) : 0;
     const stock = Number.parseInt(productForm.stock, 10);
+    const trimmedDescription = productForm.description.trim();
+    const derivedShortDescription =
+      trimmedDescription.length > 260
+        ? `${trimmedDescription.slice(0, 257).trimEnd()}...`
+        : trimmedDescription;
+    const descriptionFields =
+      trimmedDescription.length >= 2
+        ? { description: trimmedDescription, shortDescription: derivedShortDescription }
+        : {};
 
     try {
       if (productForm.id) {
@@ -422,6 +436,7 @@ export function AdminDashboardClient({
           },
           body: JSON.stringify({
             name: productForm.name,
+            ...descriptionFields,
             category: productForm.category,
             priceCents,
             image: productForm.image,
@@ -453,6 +468,7 @@ export function AdminDashboardClient({
           },
           body: JSON.stringify({
             name: productForm.name,
+            ...descriptionFields,
             category: productForm.category,
             priceCents,
             image: productForm.image,
@@ -1142,6 +1158,26 @@ export function AdminDashboardClient({
                   value={productForm.name}
                   onChange={(e) => setProductForm((p) => ({ ...p, name: e.target.value }))}
                   placeholder="Ej. Corsé gótico con encaje..."
+                />
+              </div>
+
+              <div>
+                <div className="mb-1 flex items-center justify-between">
+                  <label htmlFor="product-description" className="text-xs font-semibold">
+                    Descripción
+                  </label>
+                  <span className="text-[11px] tabular-nums text-[var(--text-secondary)]">
+                    {productForm.description.length}/2000
+                  </span>
+                </div>
+                <textarea
+                  id="product-description"
+                  rows={3}
+                  maxLength={2000}
+                  value={productForm.description}
+                  onChange={(e) => setProductForm((p) => ({ ...p, description: e.target.value }))}
+                  placeholder="Describe tela, detalles, corte o accesorios incluidos..."
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/70 focus:border-[var(--brand-primary)] focus:outline-none"
                 />
               </div>
 

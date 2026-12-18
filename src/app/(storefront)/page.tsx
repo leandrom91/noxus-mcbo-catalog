@@ -13,7 +13,7 @@ export default async function HomePage() {
       <section className="mb-5 flex flex-col justify-between gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            Catálogo {BRAND_CONFIG.handle}
+            Bienvenido al mundo Noxus
           </h1>
           <p className="mt-0.5 text-xs text-[var(--text-secondary)] sm:text-sm">
             {BRAND_CONFIG.tagline}

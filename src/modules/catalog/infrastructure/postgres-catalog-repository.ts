@@ -298,11 +298,11 @@ export async function createAdminProduct(
     const shortDesc =
       input.shortDescription && input.shortDescription.length >= 2
         ? input.shortDescription
-        : `${catLabel} · Talla ${input.size} · Código ${input.sku}`;
+        : `${catLabel} · Talla ${input.size}`;
     const fullDesc =
       input.description && input.description.length >= 2
         ? input.description
-        : `${input.name}. Categoría: ${catLabel}. Talla: ${input.size}. Código de referencia: ${input.sku}.`;
+        : `${input.name}. Categoría: ${catLabel}. Talla: ${input.size}.`;
 
     const tags = input.featured ? ["featured"] : [];
 

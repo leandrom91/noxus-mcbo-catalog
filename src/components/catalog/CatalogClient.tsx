@@ -96,7 +96,7 @@ export function CatalogClient({ initialProducts, categories }: CatalogClientProp
 
   const handleToggleCategory = (category: Category) => {
     setSelectedCategories((prev) =>
-      prev.includes(category) ? prev.filter((item) => item !== category) : [...prev, category],
+      prev.length === 1 && prev[0] === category ? [] : [category],
     );
     setVisibleCount(PAGE_SIZE);
   };

@@ -174,8 +174,7 @@ export function CartDrawer() {
                         ) : null}
                         <span>
                           Talla {item.size}
-                          {item.colorName ? ` · ${item.colorName}` : ""} ·{" "}
-                          <span className="font-mono text-[11px]">{item.sku}</span>
+                          {item.colorName ? ` · ${item.colorName}` : ""}
                         </span>
                       </div>
                     </div>

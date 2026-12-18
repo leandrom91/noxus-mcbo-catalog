@@ -8,7 +8,7 @@ export interface OrderMessageLine {
 }
 
 const DEFAULT_INSTAGRAM_URL = "https://www.instagram.com/noxus_mcbo/";
-const DEFAULT_WHATSAPP_FALLBACK = "584140000000";
+const DEFAULT_WHATSAPP_FALLBACK = "584220183933";
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
 function sanitizeDigits(raw: string | undefined, fallback: string): string {
@@ -56,7 +56,7 @@ export function buildOrderMessage(items: readonly OrderMessageLine[], subtotalCe
   const lines = items.map((item, index) => {
     const lineTotal = formatPrice(item.unitPriceCents * item.quantity);
     const variantLabel = item.colorName ? `${item.size} / ${item.colorName}` : item.size;
-    return `${index + 1}. ${item.productName} (Talla: ${variantLabel}) x${item.quantity} — ${lineTotal} [Código: ${item.sku}]`;
+    return `${index + 1}. ${item.productName} (Talla: ${variantLabel}) x${item.quantity} — ${lineTotal}`;
   });
   const footer = `Subtotal estimado: ${formatPrice(subtotalCents)} ${BRAND_CONFIG.currency}\n\nQuedo atento(a) para confirmar entrega en Maracaibo o envío.`;
 
@@ -89,4 +89,9 @@ export function buildSingleProductInquiryMessage(
 export function buildWhatsAppOrderUrl(message: string): string {
   const encodedText = encodeURIComponent(message);
   return `https://wa.me/${BRAND_CONFIG.whatsappNumber}?text=${encodedText}`;
+}
+
+export function buildWhatsAppDirectChatUrl(message?: string): string {
+  const text = message ?? `Hola ${BRAND_CONFIG.handle}, quiero hacer una consulta sobre el catálogo.`;
+  return buildWhatsAppOrderUrl(text);
 }

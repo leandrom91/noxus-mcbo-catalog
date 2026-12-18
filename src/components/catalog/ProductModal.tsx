@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import { formatPrice } from "@/config/brand";
+import { stripInternalCodeFromText } from "@/modules/catalog/domain/format-public-text";
 import type { Product } from "@/modules/catalog/domain/types";
 import { TAG_LABELS, getCategoryLabel } from "@/modules/catalog/schemas/product.schema";
 import { Badge } from "@/components/ui/Badge";
@@ -102,8 +103,12 @@ export function ProductModal({ product, categoryLabelMap, onClose }: ProductModa
                 ) : null}
               </div>
 
+              <p className="mt-1 text-xs font-medium text-[var(--text-secondary)]">
+                Precio en bolívares según tasa BCV Euro.
+              </p>
+
               <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {product.shortDescription}
+                {stripInternalCodeFromText(product.shortDescription)}
               </p>
 
               <div className="mt-5">

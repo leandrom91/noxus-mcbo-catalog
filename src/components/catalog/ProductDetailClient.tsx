@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Layers, Ruler, Tag } from "lucide-react";
 import { BRAND_CONFIG, formatPrice } from "@/config/brand";
 import { isProductInStock } from "@/modules/catalog/domain/filter-products";
+import { stripInternalCodeFromText } from "@/modules/catalog/domain/format-public-text";
 import type { Product } from "@/modules/catalog/domain/types";
 import { TAG_LABELS, getCategoryLabel } from "@/modules/catalog/schemas/product.schema";
 import { Badge } from "@/components/ui/Badge";
@@ -80,8 +81,12 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             ) : null}
           </div>
 
+          <p className="mt-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            Precio en bolívares según tasa BCV Euro.
+          </p>
+
           <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            {product.description}
+            {stripInternalCodeFromText(product.description)}
           </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
+import { MessageCircle, Minus, Plus, ShoppingBag, Truck } from "lucide-react";
 import { buildSingleProductInquiryMessage, buildWhatsAppOrderUrl } from "@/config/brand";
 import type { Product, ProductVariant } from "@/modules/catalog/domain/types";
 import { Button } from "@/components/ui/Button";
@@ -184,8 +184,9 @@ export function VariantPurchaseBox({
         </a>
       ) : null}
 
-      <p className="text-[11px] text-[var(--text-secondary)]">
-        Código: <span className="font-mono font-semibold">{selectedVariant.sku}</span>
+      <p className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)]">
+        <Truck className="h-3.5 w-3.5 shrink-0 text-[var(--brand-accent)]" />
+        <span>Envíos a nivel nacional | Entregas en Maracaibo, Edo. Zulia.</span>
       </p>
     </div>
   );

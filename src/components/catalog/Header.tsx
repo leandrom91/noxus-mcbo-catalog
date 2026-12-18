@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, ShoppingBag } from "lucide-react";
-import { BRAND_CONFIG, formatPrice } from "@/config/brand";
+import { Instagram, MessageCircle, ShoppingBag } from "lucide-react";
+import { BRAND_CONFIG, buildWhatsAppDirectChatUrl, formatPrice } from "@/config/brand";
 import { useCart } from "./CartProvider";
 
 export function Header() {
@@ -40,6 +40,17 @@ export function Header() {
           >
             <Instagram className="h-4 w-4" />
             <span className="hidden sm:inline">{BRAND_CONFIG.handle}</span>
+          </a>
+
+          <a
+            href={buildWhatsAppDirectChatUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Escribir por WhatsApp a NOXUS"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--whatsapp-cta)] hover:bg-[#1f2e24] focus-visible:outline-2 focus-visible:outline-[var(--whatsapp-cta)]"
+          >
+            <MessageCircle className="h-4 w-4 text-[var(--whatsapp-cta)]" />
+            <span className="hidden sm:inline">WhatsApp</span>
           </a>
 
           <button
