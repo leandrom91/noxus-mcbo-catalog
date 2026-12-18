@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { BRAND_CONFIG } from "@/config/brand";
 import { CartDrawer } from "@/components/catalog/CartDrawer";
 import { CartProvider } from "@/components/catalog/CartProvider";
@@ -32,6 +33,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
       <CartDrawer />
       <CartToast />
       <FloatingCartBar />
+      <Analytics />
     </CartProvider>
   );
 }

@@ -40,7 +40,9 @@ export function isAllowedOrigin(request: Request): boolean {
     return true;
   }
 
-  const host = request.headers.get("host");
+  const host =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host");
   if (host) {
     try {
       const originHost = new URL(origin).host;

@@ -12,9 +12,16 @@ import { Input } from "@/components/ui/Input";
 export interface AdminLoginFormProps {
   databaseReady: boolean;
   isDevelopment: boolean;
+  dashboardPath: string;
+  storefrontUrl: string;
 }
 
-export function AdminLoginForm({ databaseReady, isDevelopment }: AdminLoginFormProps) {
+export function AdminLoginForm({
+  databaseReady,
+  isDevelopment,
+  dashboardPath,
+  storefrontUrl,
+}: AdminLoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +47,7 @@ export function AdminLoginForm({ databaseReady, isDevelopment }: AdminLoginFormP
         return;
       }
 
-      router.push("/admin");
+      router.push(dashboardPath);
       router.refresh();
     } catch {
       setError("Error de red al conectar con el servidor");
@@ -148,13 +155,23 @@ export function AdminLoginForm({ databaseReady, isDevelopment }: AdminLoginFormP
         </form>
 
         <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Volver al catálogo público
-          </Link>
+          {storefrontUrl.startsWith("http") ? (
+            <a
+              href={storefrontUrl}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Volver al catálogo público
+            </a>
+          ) : (
+            <Link
+              href={storefrontUrl}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Volver al catálogo público
+            </Link>
+          )}
         </div>
       </div>
     </div>

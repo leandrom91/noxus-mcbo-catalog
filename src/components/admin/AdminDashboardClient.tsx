@@ -2,7 +2,6 @@
 
 import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
@@ -39,6 +38,8 @@ export interface AdminDashboardClientProps {
   initialProducts: AdminProductRecord[];
   initialCategories: CategoryRecord[];
   csrfToken: string;
+  loginPath: string;
+  storefrontUrl: string;
   adminUser: {
     email: string;
     fullName: string;
@@ -86,6 +87,8 @@ export function AdminDashboardClient({
   initialProducts,
   initialCategories,
   csrfToken,
+  loginPath,
+  storefrontUrl,
   adminUser,
 }: AdminDashboardClientProps) {
   const router = useRouter();
@@ -245,7 +248,7 @@ export function AdminDashboardClient({
       method: "POST",
       headers: { "x-csrf-token": csrfToken },
     });
-    router.push("/admin/login");
+    router.push(loginPath);
     router.refresh();
   };
 
@@ -640,15 +643,15 @@ export function AdminDashboardClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/"
+          <a
+            href={storefrontUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[#343434] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--text-primary)]"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             Ver tienda
-          </Link>
+          </a>
           <Button variant="outline" size="sm" onClick={handleLogout}>
             <LogOut className="h-3.5 w-3.5" />
             Cerrar sesión
