@@ -240,7 +240,7 @@ export async function recordAdminAuditLog(params: {
       params.actorUserId,
       params.action,
       params.entityType,
-      params.entityId,
+      params.entityId.slice(0, 120),
       JSON.stringify(params.diff ?? {}),
       params.ipHash ?? null,
     ],

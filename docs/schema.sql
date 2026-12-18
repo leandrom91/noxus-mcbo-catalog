@@ -82,11 +82,15 @@ CREATE TABLE IF NOT EXISTS admin_audit_logs (
   actor_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
   action VARCHAR(64) NOT NULL,
   entity_type VARCHAR(64) NOT NULL,
-  entity_id VARCHAR(120) NOT NULL,
+  entity_id VARCHAR(512) NOT NULL,
   diff_json JSONB NOT NULL DEFAULT '{}'::jsonb,
   ip_hash CHAR(64),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Idempotent widening for existing databases
+ALTER TABLE admin_audit_logs
+  ALTER COLUMN entity_id TYPE VARCHAR(512);
 
 -- Indexes for frequent catalog queries and security audits
 CREATE INDEX IF NOT EXISTS idx_products_category_active

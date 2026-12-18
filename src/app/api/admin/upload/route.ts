@@ -68,12 +68,13 @@ export async function POST(request: Request) {
       validation.mimeType,
     );
 
+    const fileKey = url.split("/").pop() ?? "upload";
     await recordAdminAuditLog({
       actorUserId: admin.userId,
       action: "media.upload",
       entityType: "media",
-      entityId: url,
-      diff: { mimeType: validation.mimeType, bytes: buffer.length },
+      entityId: fileKey,
+      diff: { url, mimeType: validation.mimeType, bytes: buffer.length },
       ipHash: hashIp(getClientIp(request)),
     });
 
