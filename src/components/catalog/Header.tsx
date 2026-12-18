@@ -25,9 +25,6 @@ export function Header() {
             priority
             className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-9"
           />
-          <span className="hidden text-xs font-medium tracking-wide text-[var(--text-secondary)] sm:inline">
-            {BRAND_CONFIG.handle}
-          </span>
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-3">
