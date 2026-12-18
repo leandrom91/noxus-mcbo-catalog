@@ -30,15 +30,20 @@ class SupabaseMediaStorage implements MediaStorage {
   async uploadImage(buffer: Buffer, extension: string, mimeType: string): Promise<string> {
     const filename = `${crypto.randomUUID()}.${extension}`;
     const uploadEndpoint = `${this.baseUrl}/storage/v1/object/${this.bucket}/${filename}`;
+    const headers: Record<string, string> = {
+      apikey: this.serviceKey,
+      "Content-Type": mimeType,
+      "x-upsert": "false",
+    };
+
+    // Legacy JWT service_role keys require Bearer auth; opaque sb_secret_ keys authenticate via apikey
+    if (!this.serviceKey.startsWith("sb_secret_")) {
+      headers.Authorization = `Bearer ${this.serviceKey}`;
+    }
 
     const response = await fetch(uploadEndpoint, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${this.serviceKey}`,
-        apikey: this.serviceKey,
-        "Content-Type": mimeType,
-        "x-upsert": "false",
-      },
+      headers,
       body: new Uint8Array(buffer),
     });
 
@@ -52,12 +57,20 @@ class SupabaseMediaStorage implements MediaStorage {
 }
 
 export function getMediaStorage(): MediaStorage {
-  const supabaseUrl = process.env.SUPABASE_URL?.trim();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const supabaseUrl =
+    process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const serviceKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim();
   const bucket = process.env.SUPABASE_STORAGE_BUCKET?.trim() || "product-images";
 
   if (supabaseUrl && serviceKey) {
     return new SupabaseMediaStorage(supabaseUrl, serviceKey, bucket);
+  }
+
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    throw new Error(
+      "Supabase Storage is not configured (missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY)",
+    );
   }
 
   return new LocalMediaStorage();

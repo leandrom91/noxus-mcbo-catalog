@@ -128,6 +128,7 @@ export function AdminDashboardClient({
   }));
   const [savingProduct, setSavingProduct] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadNotice, setUploadNotice] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   // Category modal state
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
@@ -355,6 +356,7 @@ export function AdminDashboardClient({
       featured: false,
       isActive: true,
     });
+    setUploadNotice(null);
     setProductModalOpen(true);
   };
 
@@ -374,14 +376,17 @@ export function AdminDashboardClient({
       featured: product.featured,
       isActive: product.isActive,
     });
+    setUploadNotice(null);
     setProductModalOpen(true);
   };
 
   const handleUploadImage = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const inputEl = event.target;
+    const file = inputEl.files?.[0];
     if (!file) return;
 
     setUploading(true);
+    setUploadNotice(null);
     setFeedback(null);
 
     try {
@@ -396,15 +401,23 @@ export function AdminDashboardClient({
 
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setFeedback({ type: "err", text: data.error ?? "Error al subir imagen" });
+        const errorMessage = data.error ?? "Error al subir imagen";
+        setUploadNotice({ type: "err", text: errorMessage });
+        setFeedback({ type: "err", text: errorMessage });
       } else {
         setProductForm((prev) => ({ ...prev, image: data.url! }));
-        setFeedback({ type: "ok", text: "Imagen validada y subida con éxito" });
+        setUploadNotice({
+          type: "ok",
+          text: "Imagen subida. Haz clic en Guardar cambios para aplicarla.",
+        });
       }
     } catch {
-      setFeedback({ type: "err", text: "Error de red subiendo imagen" });
+      const netError = "Error de red subiendo imagen";
+      setUploadNotice({ type: "err", text: netError });
+      setFeedback({ type: "err", text: netError });
     } finally {
       setUploading(false);
+      inputEl.value = "";
     }
   };
 
@@ -1249,6 +1262,7 @@ export function AdminDashboardClient({
                       src={productForm.image}
                       alt="Vista previa"
                       fill
+                      unoptimized
                       sizes="64px"
                       className="object-cover"
                     />
@@ -1272,6 +1286,19 @@ export function AdminDashboardClient({
                     />
                   </div>
                 </div>
+                {uploadNotice ? (
+                  <p
+                    role={uploadNotice.type === "err" ? "alert" : "status"}
+                    className={[
+                      "mt-2 rounded-lg border px-3 py-2 text-xs font-medium",
+                      uploadNotice.type === "err"
+                        ? "border-red-500/40 bg-red-500/10 text-red-300"
+                        : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300",
+                    ].join(" ")}
+                  >
+                    {uploadNotice.text}
+                  </p>
+                ) : null}
               </div>
 
               <div className="flex items-center gap-4 pt-1 text-xs">
