@@ -129,5 +129,5 @@ export function verifyCsrfToken(token: string, sessionId: string): boolean {
 }
 
 export function hashIp(ip: string): string {
-  return crypto.createHash("sha256").update(ip).digest("hex");
+  return crypto.createHmac("sha256", getSigningSecret()).update(`ip:${ip}`).digest("hex");
 }

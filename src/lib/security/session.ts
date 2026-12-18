@@ -10,6 +10,7 @@ export interface AdminSessionPayload {
   sid: string;
   uid: string;
   role: "admin" | "editor";
+  sv: number;
 }
 
 export interface AuthenticatedAdmin {
@@ -23,6 +24,7 @@ export interface AuthenticatedAdmin {
 export function createSignedSessionValue(user: {
   id: string;
   role: "admin" | "editor";
+  sessionVersion: number;
 }): { token: string; sessionId: string } {
   const sessionId = crypto.randomUUID();
   const token = signHmacToken<AdminSessionPayload>(
@@ -30,6 +32,7 @@ export function createSignedSessionValue(user: {
       sid: sessionId,
       uid: user.id,
       role: user.role,
+      sv: user.sessionVersion,
     },
     SESSION_TTL_SECONDS,
   );
@@ -69,9 +72,10 @@ export async function getAuthenticatedAdmin(): Promise<AuthenticatedAdmin | null
       email: string;
       full_name: string;
       role: string;
+      session_version: number;
       is_active: boolean;
     }>(
-      `SELECT id, email, full_name, role::text, is_active
+      `SELECT id, email, full_name, role::text, session_version, is_active
        FROM users
        WHERE id = $1
        LIMIT 1`,
@@ -80,6 +84,10 @@ export async function getAuthenticatedAdmin(): Promise<AuthenticatedAdmin | null
 
     const row = result.rows[0];
     if (!row || !row.is_active) {
+      return null;
+    }
+
+    if (typeof payload.sv !== "number" || payload.sv !== row.session_version) {
       return null;
     }
 
@@ -97,4 +105,15 @@ export async function getAuthenticatedAdmin(): Promise<AuthenticatedAdmin | null
   } catch {
     return null;
   }
+}
+
+export async function bumpUserSessionVersion(userId: string): Promise<void> {
+  if (!isDatabaseConfigured()) return;
+  const pool = getDbPool();
+  await pool.query(
+    `UPDATE users
+     SET session_version = session_version + 1, updated_at = NOW()
+     WHERE id = $1`,
+    [userId],
+  );
 }

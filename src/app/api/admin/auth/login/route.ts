@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { getDbPool, isDatabaseConfigured } from "@/lib/db/pool";
 import { buildCorsHeaders, isAllowedOrigin } from "@/lib/security/cors-csrf";
 import { createCsrfToken, hashIp, verifyPassword } from "@/lib/security/crypto";
-import { getClientIp, getLoginRateLimiter } from "@/lib/security/rate-limit";
+import {
+  checkPersistentLoginRateLimit,
+  getClientIp,
+  resetPersistentLoginRateLimit,
+} from "@/lib/security/rate-limit";
 import {
   ADMIN_SESSION_COOKIE,
   createSignedSessionValue,
@@ -35,8 +39,7 @@ export async function POST(request: Request) {
 
   const clientIp = getClientIp(request);
   const ipKey = `login:${clientIp}`;
-  const rateLimiter = getLoginRateLimiter();
-  const rateCheck = rateLimiter.check(ipKey);
+  const rateCheck = await checkPersistentLoginRateLimit(ipKey);
 
   if (!rateCheck.allowed) {
     return NextResponse.json(
@@ -78,9 +81,10 @@ export async function POST(request: Request) {
       email: string;
       password_hash: string | null;
       role: string;
+      session_version: number;
       is_active: boolean;
     }>(
-      `SELECT id, email, password_hash, role::text, is_active
+      `SELECT id, email, password_hash, role::text, session_version, is_active
        FROM users
        WHERE LOWER(email) = $1
        LIMIT 1`,
@@ -98,11 +102,12 @@ export async function POST(request: Request) {
       );
     }
 
-    rateLimiter.reset(ipKey);
+    await resetPersistentLoginRateLimit(ipKey);
 
     const { token, sessionId } = createSignedSessionValue({
       id: user.id,
       role: user.role,
+      sessionVersion: user.session_version,
     });
     const csrfToken = createCsrfToken(sessionId);
 

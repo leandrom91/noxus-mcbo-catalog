@@ -6,14 +6,32 @@ export const AdminLoginSchema = z.object({
   password: z.string().min(6, "Contraseña inválida").max(200),
 });
 
+function isSafeImageUrl(val: string): boolean {
+  if (val.startsWith("/")) {
+    return (
+      !val.startsWith("//") &&
+      !val.includes("..") &&
+      !val.includes("\\") &&
+      val.startsWith("/images/")
+    );
+  }
+
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === "https:" && parsed.hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+}
+
 const SafeImageUrlSchema = z
   .string()
   .trim()
   .min(1)
   .max(500)
   .refine(
-    (val) => val.startsWith("/") || val.startsWith("https://"),
-    "La imagen debe ser una ruta local o URL HTTPS válida",
+    isSafeImageUrl,
+    "La imagen debe pertenecer a /images/ o a nuestro bucket HTTPS de Supabase",
   );
 
 export const AdminCreateProductSchema = z.object({

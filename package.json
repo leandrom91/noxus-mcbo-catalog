@@ -10,6 +10,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
+    "db:schema": "tsx scripts/apply-schema.ts",
+    "db:schema:dev": "node scripts/run-with-env.mjs .env.dev tsx scripts/apply-schema.ts",
     "db:seed": "tsx scripts/seed-db.ts",
     "db:seed:dev": "node scripts/run-with-env.mjs .env.dev tsx scripts/seed-db.ts"
   },

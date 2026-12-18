@@ -86,6 +86,12 @@ export async function DELETE(request: Request, context: RouteContext) {
   if (!admin) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401, headers: corsHeaders });
   }
+  if (admin.role !== "admin") {
+    return NextResponse.json(
+      { error: "Solo los administradores pueden eliminar registros" },
+      { status: 403, headers: corsHeaders },
+    );
+  }
 
   const guard = validateAdminMutationRequest(request, admin.sessionId);
   if (!guard.ok) {

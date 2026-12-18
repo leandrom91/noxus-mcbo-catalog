@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
-import { buildCorsHeaders, isAllowedOrigin } from "@/lib/security/cors-csrf";
+import {
+  buildCorsHeaders,
+  isAllowedOrigin,
+  validateAdminMutationRequest,
+} from "@/lib/security/cors-csrf";
 import { hashIp } from "@/lib/security/crypto";
 import { getClientIp } from "@/lib/security/rate-limit";
-import { ADMIN_SESSION_COOKIE, getAuthenticatedAdmin } from "@/lib/security/session";
+import {
+  ADMIN_SESSION_COOKIE,
+  bumpUserSessionVersion,
+  getAuthenticatedAdmin,
+} from "@/lib/security/session";
 import { recordAdminAuditLog } from "@/modules/catalog/infrastructure/postgres-catalog-repository";
 
 export async function OPTIONS(request: Request) {
@@ -21,13 +29,23 @@ export async function POST(request: Request) {
 
   const admin = await getAuthenticatedAdmin();
   if (admin) {
-    await recordAdminAuditLog({
-      actorUserId: admin.userId,
-      action: "auth.logout",
-      entityType: "user",
-      entityId: admin.userId,
-      ipHash: hashIp(getClientIp(request)),
-    });
+    const guard = validateAdminMutationRequest(request, admin.sessionId);
+    if (!guard.ok) {
+      return NextResponse.json({ error: guard.message }, { status: guard.status, headers: corsHeaders });
+    }
+
+    try {
+      await bumpUserSessionVersion(admin.userId);
+      await recordAdminAuditLog({
+        actorUserId: admin.userId,
+        action: "auth.logout",
+        entityType: "user",
+        entityId: admin.userId,
+        ipHash: hashIp(getClientIp(request)),
+      });
+    } catch {
+      // Cookie clearing must still succeed even if audit logging or revocation fails transiently
+    }
   }
 
   const response = NextResponse.json({ ok: true }, { status: 200, headers: corsHeaders });

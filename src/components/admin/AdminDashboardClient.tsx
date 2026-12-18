@@ -241,7 +241,10 @@ export function AdminDashboardClient({
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth/logout", { method: "POST" });
+    await fetch("/api/admin/auth/logout", {
+      method: "POST",
+      headers: { "x-csrf-token": csrfToken },
+    });
     router.push("/admin/login");
     router.refresh();
   };
