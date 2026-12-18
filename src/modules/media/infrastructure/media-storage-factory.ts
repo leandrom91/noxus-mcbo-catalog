@@ -16,6 +16,38 @@ class LocalMediaStorage implements MediaStorage {
   }
 }
 
+function stripWrappingQuotes(raw: string | undefined): string | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed) return undefined;
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+function describeKeyType(key: string): string {
+  if (key.startsWith("sb_secret_")) return "sb_secret";
+  if (key.startsWith("sb_publishable_")) return "sb_publishable";
+
+  const parts = key.split(".");
+  if (parts.length === 3 && parts[1]) {
+    try {
+      const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as {
+        role?: string;
+        ref?: string;
+      };
+      return `jwt(role=${payload.role ?? "unknown"},ref=${payload.ref ?? "unknown"})`;
+    } catch {
+      return "jwt(malformed)";
+    }
+  }
+
+  return "unknown";
+}
+
 class SupabaseMediaStorage implements MediaStorage {
   private readonly baseUrl: string;
   private readonly serviceKey: string;
@@ -49,7 +81,15 @@ class SupabaseMediaStorage implements MediaStorage {
 
     if (!response.ok) {
       const errorText = await response.text();
-      throw new Error(`Supabase Storage upload failed (${response.status}): ${errorText}`);
+      let host = "invalid-url";
+      try {
+        host = new URL(this.baseUrl).host;
+      } catch {
+        // Keep fallback host label
+      }
+      throw new Error(
+        `Supabase Storage upload failed (${response.status}) [host=${host} bucket=${this.bucket} keyType=${describeKeyType(this.serviceKey)}]: ${errorText}`,
+      );
     }
 
     return `${this.baseUrl}/storage/v1/object/public/${this.bucket}/${filename}`;
@@ -58,10 +98,12 @@ class SupabaseMediaStorage implements MediaStorage {
 
 export function getMediaStorage(): MediaStorage {
   const supabaseUrl =
-    process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    stripWrappingQuotes(process.env.SUPABASE_URL) ||
+    stripWrappingQuotes(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const serviceKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim();
-  const bucket = process.env.SUPABASE_STORAGE_BUCKET?.trim() || "product-images";
+    stripWrappingQuotes(process.env.SUPABASE_SERVICE_ROLE_KEY) ||
+    stripWrappingQuotes(process.env.SUPABASE_SECRET_KEY);
+  const bucket = stripWrappingQuotes(process.env.SUPABASE_STORAGE_BUCKET) || "product-images";
 
   if (supabaseUrl && serviceKey) {
     return new SupabaseMediaStorage(supabaseUrl, serviceKey, bucket);
