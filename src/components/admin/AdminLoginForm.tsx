@@ -111,7 +111,7 @@ export function AdminLoginForm({
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@noxusmcbo.com"
+              placeholder="Ingresa tu correo"
             />
           </div>
 

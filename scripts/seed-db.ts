@@ -40,7 +40,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const adminEmail = process.env.ADMIN_SEED_EMAIL?.trim().toLowerCase() || "admin@noxusmcbo.com";
+  const adminEmail = process.env.ADMIN_SEED_EMAIL?.trim().toLowerCase() || "admin@noxusve.com";
   const adminPassword = process.env.ADMIN_SEED_PASSWORD?.trim();
   if (!adminPassword || adminPassword.length < 8) {
     console.error("ERROR: ADMIN_SEED_PASSWORD must be set (min 8 chars) in .env.local.");
